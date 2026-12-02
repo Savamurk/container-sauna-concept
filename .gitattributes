@@ -2,4 +2,4 @@
 *.woff2 binary
 *.webp binary
 *.png binary
-docs/assets/OFL-Golos-Text.txt whitespace=-blank-at-eol
+docs/assets/OFL-*.txt whitespace=-blank-at-eol

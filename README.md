@@ -1,5 +1,7 @@
 # Баня из морского контейнера
 
-Короткий визуальный концепт на GitHub Pages. Публикация берётся из папки `docs` ветки `main`.
+[Открыть концепт на GitHub Pages](https://savamurk.github.io/container-sauna-concept/)
 
-Шаблон страницы лежит в `index.template.html`. После правки шаблона или стилей запусти `python build.py`. Скрипт пересобирает `docs/index.html` с хешами CSS-файлов. Изображения, шрифты и стили хранятся в `docs/assets`. Визуальные решения описаны в `DESIGN.md`.
+Геометрия разреза, схемы и подписей берётся из `layout/geometry.py`. Чтобы пересобрать схему, запусти `python layout/draw_plan.py` в окружении с Pillow. Перспективный разрез рендерится через Blender Python: `python layout/render.py <путь к PNG>` в окружении с `bpy`. Графика на сайте лежит в `docs/assets`.
+
+Шаблон страницы лежит в `index.template.html`. После его правки или изменения CSS запусти `python build.py`. Скрипт обновляет размеры и хеши CSS-файлов в `docs/index.html`. GitHub Pages публикует папку `docs` ветки `main`. Визуальные решения и исходные размеры описаны в `DESIGN.md`.

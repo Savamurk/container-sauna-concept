@@ -4,85 +4,89 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Баня из 20-футового морского контейнера. Вариант внешнего вида, парной и планировки.">
-  <meta name="theme-color" content="#f3efe7">
+  <meta name="description" content="Баня из 20-футового морского контейнера. Внешний вид, разрез и пример планировки трёх помещений.">
+  <meta name="theme-color" content="#eee7da">
   <title>Баня из морского контейнера</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/tokens.css?v=b6684e8672">
-  <link rel="stylesheet" href="assets/site.css?v=24c03c237e">
+  <link rel="stylesheet" href="assets/tokens.css?v=da435a0017">
+  <link rel="stylesheet" href="assets/site.css?v=b8ec1c93d1">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#content" tabindex="0">К содержанию</a>
-  <header class="masthead frame" id="top">
-    <a class="wordmark" href="#top" aria-label="Контейнерная баня, начало страницы">
+  <header class="masthead frame">
+    <a class="wordmark" href="#top">
       <span class="mark" aria-hidden="true"></span>
       <span>Контейнерная баня</span>
     </a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#vnutri">Парная</a>
+      <a href="#facade">Фасад</a>
       <a href="#plan">Планировка</a>
     </nav>
   </header>
 
-  <main id="content" class="frame" tabindex="-1">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero__copy">
-        <h1 id="page-title"><span>Баня из</span> <span>морского</span> <span>контейнера</span></h1>
-        <p>Стальной корпус, тёплое дерево и место, чтобы отдохнуть после парной.</p>
-        <a class="button" href="#plan">Посмотреть планировку <span class="arrow arrow--down" aria-hidden="true"></span></a>
-      </div>
-      <picture class="hero__picture">
-        <source media="(max-width: 767px)" srcset="assets/sauna-exterior-small.webp 900w, assets/sauna-exterior.webp 1672w" sizes="92vw">
-        <img src="assets/sauna-exterior.webp" width="1672" height="941" fetchpriority="high" alt="Контейнерная баня с графитовым фасадом, деревянным входом и большим окном">
-      </picture>
-      <div class="hero__dimension">
-        <span>20</span> <span>футов</span>
-      </div>
-    </section>
-
-    <section class="interior section" id="vnutri" aria-labelledby="interior-title">
-      <figure class="interior__visual">
-        <img src="assets/sauna-interior.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Деревянная парная с двумя ярусами полков, каменкой и окном">
-      </figure>
-      <div class="interior__copy">
-        <div class="interior__intro">
-          <h2 id="interior-title">Внутри<br> 20 футов</h2>
-          <p>В одном корпусе можно разместить парную, душевую и комнату отдыха.</p>
+  <main id="content" tabindex="-1">
+    <section class="hero frame" aria-labelledby="page-title">
+      <div class="hero__top">
+        <h1 id="page-title"><span>Баня из морского</span> <span>контейнера</span></h1>
+        <div class="hero__intro">
+          <p>Парная, душевая и место для отдыха в одном 20-футовом контейнере.</p>
+          <a class="button button--primary" href="#plan">Смотреть планировку</a>
         </div>
-        <ul class="features">
-          <li><span class="icon icon--steam" aria-hidden="true"><span class="icon__shape"></span><span class="icon__shape"></span><span class="icon__shape"></span></span><div><strong>Парная</strong><span>Деревянные полки в два яруса</span></div></li>
-          <li><span class="icon icon--water" aria-hidden="true"><span class="icon__shape"></span></span><div><strong>Душевая</strong><span>Отдельное место, чтобы ополоснуться</span></div></li>
-          <li><span class="icon icon--bench" aria-hidden="true"><span class="icon__shape"></span></span><div><strong>Комната отдыха</strong><span>Скамья и стол у входа</span></div></li>
-        </ul>
+      </div>
+
+      <picture class="hero__visual">
+        <img src="assets/cutaway-v2.webp" srcset="assets/cutaway-v2-small.webp 920w, assets/cutaway-v2.webp 1700w"
+             sizes="(min-width: 1440px) 1344px, 95vw" width="1700" height="930" fetchpriority="high"
+             alt="Объёмный разрез контейнера. Слева парная с печью и полками, в центре душевая, справа комната отдыха и вход с улицы.">
+      </picture>
+    </section>
+
+    <section class="facade section" id="facade" aria-labelledby="facade-title">
+      <div class="facade__inner frame">
+        <div class="facade__copy">
+          <h2 id="facade-title">Баня на участке</h2>
+          <p>Фасад обшит деревом, стальные углы остаются открытыми. Большое окно освещает комнату отдыха.</p>
+        </div>
+        <picture class="facade__visual">
+          <img src="assets/facade-site-v2.webp" srcset="assets/facade-site-v2-small.webp 880w, assets/facade-site-v2.webp 1600w"
+               sizes="(min-width: 800px) 66vw, 95vw" width="1600" height="900" loading="lazy" decoding="async"
+               alt="Баня с деревянной обшивкой, графитовыми углами и остеклением у входа на садовом участке.">
+        </picture>
       </div>
     </section>
 
-    <section class="layout section" id="plan" aria-labelledby="layout-title">
-      <div class="layout__copy">
-        <h2 id="layout-title">Как устроена баня</h2>
-        <p>Один из вариантов планировки для 20-футового контейнера.</p>
+    <section class="plan-section section frame" id="plan" aria-labelledby="plan-title">
+      <div class="plan-title">
+        <h2 id="plan-title">Что помещается внутри</h2>
+        <p>Вход ведёт в комнату отдыха. Дальше по проходу идут душевая и парная.</p>
+      </div>
 
-        <figure class="plan">
-          <div class="plan__length" aria-hidden="true"><span>≈ 6 м</span></div>
-          <ol class="plan__rooms" aria-label="Помещения слева направо">
-            <li class="room room--steam"><span class="room__furniture" aria-hidden="true"></span><span>Парная</span></li>
-            <li class="room room--water"><span class="room__furniture" aria-hidden="true"></span><span>Душевая</span></li>
-            <li class="room room--rest"><span class="room__furniture" aria-hidden="true"></span><span>Комната отдыха</span></li>
-          </ol>
-          <figcaption class="plan__entry">Вход <span class="arrow arrow--up" aria-hidden="true"></span></figcaption>
+      <div class="plan-spread">
+        <div class="plan-spread__drawing">
+          <figure class="drawing">
+            <div class="drawing__dimension"><span>6,06 × 2,44 м</span></div>
+            <img src="assets/concept-layout-v2.webp" width="1536" height="830" loading="lazy" decoding="async"
+                 alt="Вид сверху. Три помещения разделены перегородками с дверями. Печь и два полка в парной, душевая зона у задней стены, стол и скамья в комнате отдыха.">
+            <figcaption>Габариты корпуса по внешнему контуру</figcaption>
+          </figure>
+          <dl class="spaces">
+            <div><dt><span class="picto picto--steam" aria-hidden="true"></span>Парная</dt><dd>2,00 × 2,15 м</dd></div>
+            <div><dt><span class="picto picto--water" aria-hidden="true"></span>Душевая</dt><dd>1,25 × 2,15 м</dd></div>
+            <div><dt><span class="picto picto--rest" aria-hidden="true"></span>Комната отдыха</dt><dd>2,25 × 2,15 м</dd></div>
+          </dl>
+        </div>
+        <figure class="rest">
+          <img src="assets/lounge-v2.webp" width="990" height="792" loading="lazy" decoding="async"
+               alt="Деревянный стол и скамья у остекления в комнате отдыха.">
+          <figcaption>Дерево и дневной свет в комнате отдыха</figcaption>
         </figure>
       </div>
-
-      <figure class="detail">
-        <img src="assets/sauna-detail.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Стык графитовой стали и вертикальной деревянной отделки рядом с остеклением">
-        <figcaption>Сталь и дерево в отделке фасада</figcaption>
-      </figure>
     </section>
   </main>
 
   <footer class="footer frame">
-    <p>Иллюстрации и схема показывают возможный вариант бани.</p>
-    <a href="#top">К началу <span class="arrow arrow--up" aria-hidden="true"></span></a>
+    <p>Эскиз внешнего вида и планировки. Комплектацию уточняют при проектировании.</p>
+    <a class="button button--secondary" href="#top">К началу</a>
   </footer>
 </body>
 </html>

@@ -1,23 +1,23 @@
-# Визуальное направление
+# Вариант Б. Баня в разрезе
 
-Короткий концепт бани в морском контейнере. В основе первого экрана один цельный объём из графитовой стали, тёплое окно и тёмная лесная среда. Внутри графит уступает светлому дереву. Продольная схема показывает, как могут поместиться три зоны.
+Верх страницы построен вокруг одного крупного разреза. Дневной фасад показан отдельным широким кадром. Внизу разрез дополняют план сверху, размеры трёх помещений и вид комнаты отдыха.
 
-- Тёплая бумага #f3efe7 служит основным фоном, графит #1c201a переходит в первый кадр. Тёплый медный акцент #efaa79 выделяет главное действие, более тёмный #8a4627 используется для пиктограмм.
-- Golos Text набран локальными WOFF2, лицензия OFL находится рядом со шрифтами.
-- Размеры, цвета и типографическая шкала заданы в `docs/assets/tokens.css`. При изменении стилей `python build.py` обновляет их версии в адресах.
-- На маленьком экране фотография следует за текстом. На широком они находятся в одном поле. Иконки и схема сделаны средствами CSS.
-- Три изображения созданы в ImageGen. Внешний вид, отделка и схема служат материалом для обсуждения. Снимки реальных объектов в прототипе отсутствуют.
+## Габариты концепта
+
+- Корпус типового 20-футового Dry Cargo составляет 6058 × 2438 × 2591 мм снаружи и 5898 × 2352 × 2393 мм внутри до отделки. Номинал взят из [спецификации перевозчика Marguisa](https://www.marguisa.com/en/solutions/container-service/).
+- Для эскиза приняты чистые размеры 5700 × 2150 × 2200 мм. Длина парной составляет 2000 мм, душевой 1250 мм, комнаты отдыха 2250 мм. Две перегородки занимают по 100 мм.
+- Вход обозначен на длинной стороне. Наружная дверь открывается на площадку, внутренние двери открываются в сторону выхода. Душ размещён вне линии прохода. Полки, скамья и стол имеют размеры в общей модели.
+- В парной показана условная дровяная печь с габаритами [Harvia M3](https://www.harvia.com/en/products/WKM3/wkm3) для проверки, что предмет помещается вместе с полками и оставляет проход. Тип печи и конструкцию ограждений, дымоход, усиление проёмов, вентиляцию и водоотведение определяют в рабочем проекте по конкретному контейнеру.
+
+Исходные параметры находятся в `layout/geometry.py`. Скрипты `layout/render.py` и `layout/draw_plan.py` строят по ним разрез и план. Для рендера можно использовать `blender -b -t 6 --python layout/render.py -- /path/to/cutaway.png`. Размеры в HTML также подставляются из этого модуля.
+
+## Типографика и изображения
+
+Manrope 700 используется в заголовках, Golos Text в основном тексте и кнопках. Гарнитуры размещены в локальных WOFF2 с лицензиями OFL. Песочный фон #eee7da, графит #252a27 и терракота #934a2d задаются в `docs/assets/tokens.css`. На первом экране одна кнопка. Пиктограммы подписей планировки начертаны в CSS.
+
+Фасад и интерьер комнаты отдыха сгенерированы в ImageGen по предоставленным фото как самостоятельные иллюстрации. Объёмный разрез отрисован из размерной модели в Blender. Визуальный ориентир взят из [архитектурных материалов Backcountry Hut Company](https://www.thebackcountryhutcompany.com/documentation).
 
 ## Запросы для ImageGen
 
-### hero
-
-Photorealistic high-end architectural editorial photography for a small Russian website's hero image. Generate an ORIGINAL realistic design for a compact freestanding backyard sauna converted from ONE reused standard 20-foot maritime shipping container, original corrugated steel walls and visible corner castings and top rails, precise recognizable proportions approximately 6.05 meters long x 2.44 wide x 2.59 high, flat ISO roof, one small matte black stove flue. Bourbon dark graphite painted original steel, one vertical inset of warm thermowood larch surrounding a single full-height glazed entrance and broad fixed window together on the long side. The end facing left retains corrugated steel with no doors or random openings. Warm yellow interior through the glass, sparse oak bench and curtains nowhere. Set on discreet piers over gravel, low straight two-step cedar platform, no railings, at the edge of muted pine woods and birch in the early morning after rain, late autumn no snow, distant natural haze. The image is understated and tactile, natural contrast, genuine subtle condensation, deep muted olive woodland, stone charcoal and honey amber. Composition ultra-wide landscape editorial, about 3:2 to 16:9, camera eye-level 28–35mm, whole container entirely in frame with extra margin on sides. Container centered around x61%, main glazing around x66%, occupies from about x27 to x85 and y42 to y78. Quiet dark woodland on the left, no strong objects in the left upper third. Image should remain attractive when trimmed around the top and bottom. Beautiful professionally photographed architecture, single ordered volume, no giant extension, no decorative objects, no person, no competing buildings, no text, no logos, no borders, no watermark, no render gloss.
-
-### interior
-
-Create an ORIGINAL photorealistic interior photograph for a design concept of a Russian compact wooden banya inside one 20-foot converted sea container. Magazine architectural photography, portrait 4:5 composition. The camera stands in the small doorway of the real narrow interior, looking diagonally to the end wall, subtle 24mm perspective with straight verticals. All wood clean pale honey aspen, broad horizontal wall boards, a continuous two-tier wooden bench on the left with neat exposed wood joinery and carefully rounded noses, discreet indirect warm amber light under the bench, small black sauna stove with natural grey stones on the right near the far wall and a narrow dark flue aligned vertically. One simple wide horizontal window in the far wall, distant quiet dark green trees, thin black trim. Dry warm inviting amber glow balanced by cool green daylight, matte real textures, architectural installation plausible inside 2.4 meters shipping container, moderately bright, exquisite composition. No humans, no sauna smoke, no spa accessories, towels, extra doors, printed words, graphics, watermark, CGI gloss. One single scene, no grid.
-
-### detail
-
-Original professional close environmental photograph of the outside of a contemporary bathhouse converted from a small 20-foot marine cargo container. Dark charcoal original corrugated shipping container metal on left, dark honey vertical thermowood around elegant black aluminium door jamb and narrow glass panel on right, warm reflection and a few softly out-of-focus pines, crop tightly to study the material junction, not a whole building. Late autumn soft daylight, tactile metal and wood, strongly ordered vertical lines, natural highlights with editorial restraint, single landscape 4:3 image, no text, no humans, no logos, no watermark. This is an architecture detail photograph related to a charcoal and larch container sauna website, with no inserted marketing design.
+- Фасад. Дневной архитектурный кадр типового 20-футового корпуса на садовом участке, графитовый каркас, деревянная обшивка, малое окно парной и остекление у входа в комнату отдыха.
+- Комната отдыха. Компактный объём шириной около 2,15 м, светлое дерево, скамья и стол, дневной свет со стороны остекления.

@@ -34,47 +34,72 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: "Manrope";
+  src: url("manrope-cyrillic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --font-text: "Golos Text", Arial, sans-serif;
-  --font-mono: ui-monospace, Consolas, monospace;
-  --paper: #f3efe7;
-  --ink: #24231d;
-  --muted: #615a50;
-  --line: #cfc5b5;
-  --plan-paper: #e9e0d1;
-  --plan-highlight: #e5cdb6;
-  --dark: #1c201a;
-  --on-dark: #fff8ed;
-  --light-muted: #e8ded0;
-  --accent: #efaa79;
-  --accent-hover: #fac39a;
-  --accent-active: #e58f59;
-  --rust: #8a4627;
-  --rust-dark: #68341d;
+  --font-body: "Golos Text", Arial, sans-serif;
+  --font-display: "Manrope", "Golos Text", Arial, sans-serif;
+  --paper: #eee7da;
+  --ink: #252a27;
+  --muted: #5c4e43;
+  --line: #c5b5a3;
+  --plan: #e3d9c9;
+  --measure-line: #887764;
+  --dark: #262e29;
+  --on-dark: #f7eee2;
+  --on-dark-muted: #e5d8c8;
+  --accent: #934a2d;
+  --accent-dark: #783820;
+  --accent-deep: #652c19;
+  --on-accent: #fff6ea;
   --frame: 84rem;
   --gutter: clamp(1rem, 4vw, 3.5rem);
-  --section-gap: clamp(3.75rem, 8vw, 7.5rem);
-  --cluster: clamp(1rem, 2.5vw, 2.25rem);
-  --measure: 31rem;
-  --space-1: .375rem;
-  --space-2: .625rem;
-  --space-3: .875rem;
-  --space-4: 1.125rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 2.75rem;
-  --space-8: 3.5rem;
-  --weight-emphasis: 650;
-  --track-title: -.04em;
-  --size-caption: .875rem;
-  --size-text: clamp(1rem, 1.4vw, 1.2rem);
-  --size-label: 1rem;
-  --size-h2: clamp(2.22rem, 4.35vw, 4.1rem);
-  --size-display: clamp(2.6rem, 6.05vw, 6rem);
-  --size-dimension: clamp(1.7rem, 3vw, 2.8rem);
-  --hit: 2.75rem;
+  --section-gap: clamp(3rem, 6.2vw, 6rem);
+  --spread-gap: clamp(1.35rem, 4vw, 4rem);
+  --hero-top: clamp(2.05rem, 4.2vw, 4rem);
+  --hero-image-height: clamp(29rem, 58vh, 43rem);
+  --hero-picture-gap: clamp(1.2rem, 3vw, 2.25rem);
+  --strip-padding: clamp(1.75rem, 4.6vw, 4.5rem);
+  --masthead: 4.5rem;
+  --nav-gap: clamp(.65rem, 3.2vw, 2rem);
+  --space-1: .35rem;
+  --space-2: .67rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --text-size: clamp(1rem, 1.45vw, 1.16rem);
+  --nav-size: clamp(.82rem, 1.2vw, 1rem);
+  --caption-size: clamp(.79rem, 1.15vw, .93rem);
+  --button-size: .9rem;
+  --display-size: clamp(2.53rem, 6.15vw, 5.85rem);
+  --heading-size: clamp(2.2rem, 4.65vw, 4.3rem);
+  --tracking: -.049em;
+  --mark-width: 1.45rem;
+  --mark-height: .95rem;
+  --picto-size: 1.14rem;
+  --radius-small: .23rem;
+  --radius-picture: clamp(2rem, 6vw, 5.5rem);
+  --radius-curve: clamp(2.6rem, 8vw, 7.2rem);
+  --radius-button: 2rem;
+  --hit: 2.85rem;
   --stroke: 1px;
-  --stroke-icon: 1.5px;
-  --radius: .15rem;
-  --ease: 170ms ease;
+  --focus-stroke: 2px;
+  --focus-offset: 4px;
+  --ease: 175ms ease;
 }
