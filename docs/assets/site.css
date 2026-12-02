@@ -172,7 +172,9 @@ a:active { opacity: .84; }
 .section p { max-inline-size: var(--measure); margin-block-start: var(--space-4); color: var(--muted); }
 
 .interior, .layout { display: grid; gap: var(--cluster); }
-.interior__copy { grid-row: 1; }
+.interior__copy { display: contents; }
+.interior__intro { grid-row: 1; }
+.interior__visual { grid-row: 2; }
 .interior__copy h2 br { display: none; }
 .interior__visual img {
   aspect-ratio: 6 / 5;
@@ -183,7 +185,7 @@ a:active { opacity: .84; }
 
 .features {
   max-inline-size: var(--measure);
-  margin-block-start: var(--space-5);
+  grid-row: 3;
   padding: 0;
   list-style: none;
   border-block-end: var(--stroke) solid var(--line);
@@ -282,7 +284,13 @@ a:active { opacity: .84; }
   font-weight: 650;
 }
 .room > span:last-child { position: relative; }
-.room + .room { border-inline-start: var(--stroke) solid var(--ink); }
+.room + .room::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  inline-size: var(--stroke);
+  background: linear-gradient(var(--ink) 0 43%, transparent 43% 69%, var(--ink) 69% 100%);
+}
 .room--steam { background: var(--plan-highlight); }
 .room__furniture {
   display: block;
@@ -353,6 +361,7 @@ a:active { opacity: .84; }
   .nav a { font-size: .81rem; }
   .hero__copy { padding-inline: var(--space-4); }
   .plan { padding-inline: var(--space-2); }
+  .plan__rooms { grid-template-columns: 32% 26% 42%; }
   .room { padding-inline: var(--space-1); }
 }
 
@@ -372,7 +381,8 @@ a:active { opacity: .84; }
   .hero__dimension { inset-inline-end: var(--space-5); inset-block-end: var(--space-5); }
 
   .interior { grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(2rem, 8vw, 9rem); }
-  .interior__copy { grid-column: 2; grid-row: 1; padding-inline-end: var(--space-4); }
+  .interior__copy { display: block; grid-column: 2; grid-row: 1; padding-inline-end: var(--space-4); }
+  .features { margin-block-start: var(--space-5); }
   .interior__copy h2 br { display: initial; }
   .interior__visual { grid-column: 1; grid-row: 1; }
   .interior__visual img { aspect-ratio: 1.14; }

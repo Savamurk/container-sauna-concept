@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="assets/site.css?v={{STYLE_HASH}}">
 </head>
 <body>
-  <a class="skip-link" href="#content">К содержанию</a>
+  <a class="skip-link" href="#content" tabindex="0">К содержанию</a>
   <header class="masthead frame" id="top">
     <a class="wordmark" href="#top" aria-label="Контейнерная баня, начало страницы">
       <span class="mark" aria-hidden="true"></span>
@@ -24,7 +24,7 @@
     </nav>
   </header>
 
-  <main id="content" class="frame">
+  <main id="content" class="frame" tabindex="-1">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero__copy">
         <h1 id="page-title"><span>Баня из</span> <span>морского</span> <span>контейнера</span></h1>
@@ -45,8 +45,10 @@
         <img src="assets/sauna-interior.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Деревянная парная с двумя ярусами полков, каменкой и окном">
       </figure>
       <div class="interior__copy">
-        <h2 id="interior-title">Внутри<br>20 футов</h2>
-        <p>В одном корпусе можно разместить парную, душевую и комнату отдыха.</p>
+        <div class="interior__intro">
+          <h2 id="interior-title">Внутри<br> 20 футов</h2>
+          <p>В одном корпусе можно разместить парную, душевую и комнату отдыха.</p>
+        </div>
         <ul class="features">
           <li><span class="icon icon--steam" aria-hidden="true"><span class="icon__shape"></span><span class="icon__shape"></span><span class="icon__shape"></span></span><div><strong>Парная</strong><span>Деревянные полки в два яруса</span></div></li>
           <li><span class="icon icon--water" aria-hidden="true"><span class="icon__shape"></span></span><div><strong>Душевая</strong><span>Отдельное место, чтобы ополоснуться</span></div></li>
