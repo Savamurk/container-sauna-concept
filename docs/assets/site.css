@@ -46,7 +46,7 @@ a:active { opacity: .84; }
   align-items: center;
   gap: var(--space-2);
   text-decoration: none;
-  font-weight: 625;
+  font-weight: var(--weight-emphasis);
 }
 
 .wordmark { font-size: var(--size-label); line-height: 1.2; }
@@ -84,9 +84,9 @@ a:active { opacity: .84; }
 
 .hero h1 {
   font-size: var(--size-display);
-  font-weight: 750;
+  font-weight: var(--weight-emphasis);
   line-height: .99;
-  letter-spacing: -.065em;
+  letter-spacing: var(--track-title);
 }
 
 .hero h1 span { display: inline; }
@@ -119,7 +119,7 @@ a:active { opacity: .84; }
   color: var(--dark);
   background: var(--accent);
   font-size: var(--size-caption);
-  font-weight: 700;
+  font-weight: var(--weight-emphasis);
   text-decoration: none;
   transition: background-color var(--ease);
 }
@@ -168,7 +168,7 @@ a:active { opacity: .84; }
 .hero__dimension span + span { color: var(--light-muted); font-size: var(--size-caption); }
 
 .section { margin-block-start: var(--section-gap); scroll-margin-block-start: var(--space-5); }
-.section h2 { font-size: var(--size-h2); font-weight: 710; letter-spacing: -.06em; line-height: 1.02; }
+.section h2 { font-size: var(--size-h2); font-weight: var(--weight-emphasis); letter-spacing: var(--track-title); line-height: 1.02; }
 .section p { max-inline-size: var(--measure); margin-block-start: var(--space-4); color: var(--muted); }
 
 .interior, .layout { display: grid; gap: var(--cluster); }
@@ -199,7 +199,7 @@ a:active { opacity: .84; }
   border-block-start: var(--stroke) solid var(--line);
 }
 .features strong, .features li div > span { display: block; }
-.features strong { font-size: var(--size-label); font-weight: 700; }
+.features strong { font-size: var(--size-label); font-weight: var(--weight-emphasis); }
 .features li div > span { color: var(--muted); font-size: var(--size-caption); }
 
 .icon {
@@ -281,7 +281,7 @@ a:active { opacity: .84; }
   padding: var(--space-2);
   line-height: 1.12;
   font-size: clamp(.72rem, 1.2vw, 1rem);
-  font-weight: 650;
+  font-weight: var(--weight-emphasis);
 }
 .room > span:last-child { position: relative; }
 .room + .room::before {
