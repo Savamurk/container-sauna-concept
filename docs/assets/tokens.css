@@ -1,0 +1,60 @@
+@font-face {
+  font-family: "Golos Text";
+  src: url("golos-cyrillic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Golos Text";
+  src: url("golos-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-text: "Golos Text", Arial, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --paper: #f3efe7;
+  --ink: #24231d;
+  --muted: #615a50;
+  --line: #cfc5b5;
+  --plan-paper: #e9e0d1;
+  --plan-highlight: #e5cdb6;
+  --dark: #1c201a;
+  --on-dark: #fff8ed;
+  --light-muted: #e8ded0;
+  --accent: #efaa79;
+  --accent-hover: #fac39a;
+  --accent-active: #e58f59;
+  --rust: #8a4627;
+  --rust-dark: #68341d;
+  --frame: 84rem;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --section-gap: clamp(3.75rem, 8vw, 7.5rem);
+  --cluster: clamp(1rem, 2.5vw, 2.25rem);
+  --measure: 31rem;
+  --space-1: .375rem;
+  --space-2: .625rem;
+  --space-3: .875rem;
+  --space-4: 1.125rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.75rem;
+  --space-8: 3.5rem;
+  --size-caption: .875rem;
+  --size-text: clamp(1rem, 1.4vw, 1.2rem);
+  --size-label: 1rem;
+  --size-h2: clamp(2.22rem, 4.35vw, 4.1rem);
+  --size-display: clamp(2.6rem, 6.05vw, 6rem);
+  --size-dimension: clamp(1.7rem, 3vw, 2.8rem);
+  --hit: 2.75rem;
+  --stroke: 1px;
+  --stroke-icon: 1.5px;
+  --radius: .15rem;
+  --ease: 170ms ease;
+}
