@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/tokens.css?v={{TOKENS_HASH}}">
   <link rel="stylesheet" href="assets/site.css?v={{STYLE_HASH}}">
+  <script src="assets/site.js?v={{SCRIPT_HASH}}" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#content">К содержанию</a>
@@ -18,6 +19,7 @@
     <nav class="nav" aria-label="Разделы">
       <a href="#steam">Парная</a>
       <a href="#plan">Планировка</a>
+      <a class="nav__contact" href="#request">Заявка</a>
     </nav>
   </header>
 
@@ -34,13 +36,13 @@
                sizes="(min-width: 1680px) 1680px, 100vw" width="1680" height="864" fetchpriority="high"
                alt="Размерный разрез 20-футового контейнера. Слева парная с печью и двумя полками, в центре душевая с проходом, справа комната отдыха со столом, скамьёй и входом с улицы.">
           <div class="model__label model__label--steam" style="--room-x: {{STEAM_X}}%; --room-y: {{STEAM_Y}}%">
-            <a href="#steam">Парная</a>
+            <a href="#steam" data-room-link="steam">Парная</a>
           </div>
           <div class="model__label model__label--shower" style="--room-x: {{SHOWER_X}}%; --room-y: {{SHOWER_Y}}%">
-            <a href="#shower">Душевая</a>
+            <a href="#shower" data-room-link="shower">Душевая</a>
           </div>
           <div class="model__label model__label--rest" style="--room-x: {{REST_X}}%; --room-y: {{REST_Y}}%">
-            <a href="#rest">Комната отдыха</a>
+            <a href="#rest" data-room-link="rest">Комната отдыха</a>
           </div>
         </div>
         <img class="hero__trace" src="assets/hero-plan-b.webp" width="720" height="202" alt="">
@@ -79,35 +81,115 @@
       </div>
       <div class="plan-spread">
         <div>
+          <span class="plan-anchor" id="steam"></span>
+          <span class="plan-anchor" id="shower"></span>
+          <span class="plan-anchor" id="rest"></span>
           <figure class="drawing">
-            <img src="assets/concept-layout-b.webp" width="1536" height="830" loading="lazy" decoding="async"
-                 alt="План сверху. Печь и два полка в парной, душевая зона у задней стены, стол и скамья в комнате отдыха. Дуги показывают открывание дверей в сторону выхода.">
-            <figcaption><strong>{{SHELL_LENGTH}} × {{SHELL_WIDTH}} м</strong> по внешнему контуру</figcaption>
+            <div class="drawing__image">
+              <img src="assets/concept-layout-b.webp" width="1536" height="830" loading="lazy" decoding="async"
+                   alt="План сверху. Печь и два полка в парной, душевая зона у задней стены, стол и скамья в комнате отдыха. Дуги показывают открывание дверей в сторону выхода.">
+              <div class="drawing__regions" style="--room-top: {{PLAN_ROOM_TOP}}%; --room-height: {{PLAN_ROOM_HEIGHT}}%" aria-hidden="true">
+                <span data-room-region="steam" style="--start: {{STEAM_START}}%; --extent: {{STEAM_EXTENT}}%" hidden></span>
+                <span data-room-region="shower" style="--start: {{SHOWER_START}}%; --extent: {{SHOWER_EXTENT}}%" hidden></span>
+                <span data-room-region="rest" style="--start: {{REST_START}}%; --extent: {{REST_EXTENT}}%" hidden></span>
+              </div>
+            </div>
+            <figcaption>
+              <span><strong>{{SHELL_LENGTH}} × {{SHELL_WIDTH}} м</strong> по внешнему контуру</span>
+              <a class="pill" href="assets/concept-layout-b.webp" data-open-plan>Увеличить план</a>
+            </figcaption>
+            <p class="drawing__selected" id="plan-selection" aria-live="polite"></p>
           </figure>
           <dl class="spaces">
-            <div id="steam" tabindex="-1">
-              <dt>Парная</dt><dd>{{STEAM_LENGTH}} × {{INNER_WIDTH}} м</dd>
+            <div class="spaces__room" data-room-detail="steam">
+              <dt><a href="#steam" data-room-link="steam">Парная</a></dt>
+              <dd class="spaces__size">{{STEAM_LENGTH}} × {{INNER_WIDTH}} м</dd>
+              <dd class="spaces__description">Дровяная печь и полки в два яруса</dd>
             </div>
-            <div id="shower" tabindex="-1">
-              <dt>Душевая</dt><dd>{{SHOWER_LENGTH}} × {{INNER_WIDTH}} м</dd>
+            <div class="spaces__room" data-room-detail="shower">
+              <dt><a href="#shower" data-room-link="shower">Душевая</a></dt>
+              <dd class="spaces__size">{{SHOWER_LENGTH}} × {{INNER_WIDTH}} м</dd>
+              <dd class="spaces__description">Душ у задней стены, проход вдоль фасада</dd>
             </div>
-            <div id="rest" tabindex="-1">
-              <dt>Комната отдыха</dt><dd>{{REST_LENGTH}} × {{INNER_WIDTH}} м</dd>
+            <div class="spaces__room" data-room-detail="rest">
+              <dt><a href="#rest" data-room-link="rest">Комната отдыха</a></dt>
+              <dd class="spaces__size">{{REST_LENGTH}} × {{INNER_WIDTH}} м</dd>
+              <dd class="spaces__description">Стол со скамьёй и большое окно во двор</dd>
             </div>
           </dl>
         </div>
         <figure class="rest">
           <img src="assets/lounge-v2.webp" width="990" height="{{LOUNGE_HEIGHT}}" loading="lazy" decoding="async"
                alt="Вариант отделки комнаты отдыха. Светлое дерево, стол со скамьёй и дневной свет со стороны остекления.">
-          <figcaption>Дерево и дневной свет в комнате отдыха</figcaption>
+          <figcaption>Комната отдыха</figcaption>
         </figure>
       </div>
     </section>
+    <section class="section frame request" id="request" aria-labelledby="request-title">
+      <div class="request__intro">
+        <h2 id="request-title">Оставить заявку</h2>
+        <p>Обсудим планировку, отделку и установку бани на вашем участке.</p>
+      </div>
+      <form class="request__form" id="request-form" aria-describedby="request-note" novalidate>
+        <fieldset id="request-fields" disabled>
+          <legend class="visually-hidden">Контактные данные и согласие</legend>
+          <div class="field">
+            <label for="request-name">Имя</label>
+            <input id="request-name" type="text" autocomplete="name" required maxlength="80">
+            <p class="field__error" id="name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="request-phone">Номер телефона</label>
+            <input id="request-phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="+7 900 000-00-00">
+            <p class="field__error" id="phone-error" hidden></p>
+          </div>
+          <div class="field consent">
+            <div class="consent__control">
+              <input id="request-consent" type="checkbox" required>
+              <label for="request-consent">Даю согласие на обработку персональных данных</label>
+            </div>
+            <a href="consent.html" data-document="consent">Текст согласия</a>
+            <p class="field__error" id="consent-error" hidden></p>
+          </div>
+          <button class="button button--primary request__submit" type="submit">Отправить заявку</button>
+        </fieldset>
+        <p class="request__note" id="request-note">Демо-форма. Можно использовать вымышленные имя и номер.</p>
+        <noscript><p>Для проверки формы включите JavaScript. Введённые данные остаются в браузере.</p></noscript>
+        <div class="form-status" id="request-status" role="status" aria-live="polite" aria-atomic="true"></div>
+      </form>
+    </section>
   </main>
 
-  <footer class="footer frame">
-    <p>Эскиз внешнего вида и планировки. Комплектацию уточняют при проектировании.</p>
-    <a class="footer__link" href="#top">К началу</a>
+  <footer class="section footer">
+    <div class="footer__top frame">
+      <div>
+        <a class="footer__brand" href="#top">Контейнерная<br>баня</a>
+        <p>Эскиз бани из 20-футового морского контейнера. Комплектацию уточняют при проектировании.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Разделы сайта">
+        <a href="#facade">Фасад</a>
+        <a href="#plan">Планировка</a>
+        <a href="#request">Оставить заявку</a>
+      </nav>
+    </div>
+    <div class="footer__bottom frame">
+      <div class="footer__legal">
+        <a href="privacy.html" data-document="privacy">Политика конфиденциальности</a>
+        <a href="consent.html" data-document="consent">Согласие на обработку данных</a>
+      </div>
+      <a class="pill pill--light" href="#top">К началу</a>
+    </div>
   </footer>
+
+  <dialog class="dialog" id="preview-dialog" aria-labelledby="preview-title">
+    <div class="dialog__header">
+      <h2 id="preview-title">Планировка</h2>
+      <form method="dialog"><button class="pill" type="submit" autofocus>Закрыть</button></form>
+    </div>
+    <div class="dialog__body" id="preview-body"></div>
+  </dialog>
+
+  <template id="privacy-text">{{PRIVACY_TEXT}}</template>
+  <template id="consent-text">{{CONSENT_TEXT}}</template>
 </body>
 </html>

@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 
 from geometry import (
     SHELL, CLEAR, ROOMS, WALLS, ENTRY, ENTRY_LANDING, PASSAGE, STEAM_WINDOW, REST_WINDOW,
-    UPPER_BENCH, LOWER_BENCH, BASE_HEATER, SHOWER, LOUNGE_BENCH, LOUNGE_TABLE, validate,
+    PLAN_SIZE, PLAN_ORIGIN, PLAN_SCALE, UPPER_BENCH, LOWER_BENCH, BASE_HEATER, SHOWER, LOUNGE_BENCH, LOUNGE_TABLE, validate,
 )
 
 assets = Path(__file__).resolve().parents[1] / "docs/assets"
@@ -88,7 +88,8 @@ def draw_layout(filename, size, project, wireframe=False):
 
 if __name__ == "__main__":
     validate()
-    draw_layout("concept-layout-b.webp", (1536, 830), lambda x, y: (768 + .225 * x, 310 - .225 * y))
+    draw_layout("concept-layout-b.webp", PLAN_SIZE,
+                lambda x, y: (PLAN_ORIGIN[0] + PLAN_SCALE * x, PLAN_ORIGIN[1] - PLAN_SCALE * y))
     draw_layout("hero-plan-b.webp", (720, 202),
                 lambda x, y: (360 + .101 * x - .021 * y, 90 - .009 * x - .042 * y),
                 wireframe=True)
