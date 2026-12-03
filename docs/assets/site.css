@@ -9,7 +9,7 @@ body {
   font: 400 var(--body) / 1.5 var(--font);
 }
 
-h1, h2, p, figure, dl, dd, fieldset { margin: 0; }
+h1, h2, h3, p, figure, dl, dd, fieldset { margin: 0; }
 
 h1, h2 {
   font-family: var(--font-display);
@@ -86,7 +86,7 @@ img {
   inline-size: clamp(1.8rem, 3.25vw, 3rem);
   aspect-ratio: 1;
   border-radius: var(--radius-control);
-  background: var(--tile) url("favicon.png") center / 80% auto no-repeat;
+  background: var(--tile) url("sauna-logo.png") center / 94% auto no-repeat;
 }
 
 .wordmark:hover { color: var(--accent-hover); }
@@ -134,6 +134,13 @@ img {
 }
 
 .hero h1 span { display: block; }
+
+.hero__lede {
+  max-inline-size: 39ch;
+  margin-block-start: var(--space-3);
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.48rem);
+}
 
 .button {
   display: inline-grid;
@@ -506,6 +513,151 @@ img {
 }
 
 
+.section-intro {
+  max-inline-size: 57rem;
+  margin-block-end: var(--grid-gap);
+}
+
+.section-intro p {
+  max-inline-size: 55ch;
+  margin-block-start: var(--space-2);
+  color: var(--muted);
+}
+
+.features__grid, .gallery, .faq__list {
+  display: grid;
+  gap: clamp(.75rem, 1.7vw, 1.5rem);
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(6rem, .58fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--paper-light);
+}
+
+.feature__image {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-block-size: 6.2rem;
+  background: var(--stage);
+}
+
+.feature--window .feature__image { background: var(--selection); }
+.feature--finish .feature__image { background: var(--control-hover); }
+
+.feature__image img {
+  width: min(100%, 13rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: var(--space-2);
+}
+
+.feature__copy { padding: clamp(.85rem, 2.35vw, 2rem); }
+
+.feature h3, .contact-card h3 {
+  font-size: clamp(1.12rem, 2.1vw, 1.7rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.feature p, .contact-card p {
+  margin-block-start: var(--space-2);
+  color: var(--muted);
+}
+
+.gallery__view {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--stage);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.gallery__view img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.gallery__view--wide img { object-position: 65% center; }
+
+.gallery__view span {
+  position: absolute;
+  inset: auto auto var(--space-2) var(--space-2);
+  max-inline-size: calc(100% - 2 * var(--space-2));
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--paper-light);
+  font-weight: 620;
+  transition: background-color var(--transition);
+}
+
+.gallery__view:hover span { background: var(--control-hover); }
+
+.faq__list {
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-panel);
+  background: var(--panel);
+}
+
+.faq details {
+  border-radius: var(--radius-control);
+  background: var(--paper-light);
+}
+
+.faq summary {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-block-size: var(--touch);
+  padding: var(--space-3) 3rem var(--space-3) var(--space-3);
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  inset: 50% var(--space-3) auto auto;
+  width: 1.5rem;
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--accent-hover);
+  font-size: 1.28em;
+  line-height: 1;
+}
+
+.faq details[open] summary::after { content: "−"; }
+
+.faq details p {
+  max-inline-size: 71ch;
+  padding: 0 var(--space-3) var(--space-3);
+  color: var(--muted);
+}
+
+.contact-card {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.contact-card p { margin: 0 0 var(--space-2); }
+.contact-card .request__submit { width: auto; padding-inline: var(--space-3); }
+.contact-card .pill { margin-top: var(--space-1); }
+
 .request {
   display: grid;
   align-items: stretch;
@@ -666,6 +818,23 @@ img {
   text-decoration: none;
 }
 
+.footer__contacts {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  color: var(--footer-ink);
+  font-style: normal;
+}
+
+.footer__contacts a {
+  max-inline-size: 100%;
+  padding-block: var(--space-1);
+  overflow-wrap: anywhere;
+  text-underline-offset: .22em;
+}
+
+.footer__contacts a:hover { color: var(--footer-muted); }
+
 .footer__top p {
   max-inline-size: 36ch;
   margin-block-start: var(--space-3);
@@ -796,6 +965,14 @@ img {
 
   .facade__copy { width: min(100%, clamp(14rem, 24vw, 24rem)); }
 
+  .features__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .feature { grid-template-columns: minmax(0, 1fr); align-items: start; grid-template-rows: auto 1fr; }
+  .feature__image img { width: min(100%, 15rem); padding: var(--space-3); }
+
+  .gallery { grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr); }
+  .gallery__view { min-block-size: clamp(16rem, 33vw, 35rem); }
+  .gallery__view img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+
   .plan-spread {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     grid-template-areas: "drawing rest" "rooms rooms";
@@ -834,5 +1011,5 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button, .nav a, .model__label a, .spaces__room { transition: none; }
+  .button, .nav a, .model__label a, .spaces__room, .gallery__view span { transition: none; }
 }

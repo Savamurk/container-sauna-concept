@@ -32,7 +32,7 @@ function reflectRoom() {
     const active = detail.dataset.roomDetail === room;
     detail.classList.toggle("is-selected", active);
     if (active) {
-      const name = detail.querySelector("dt").textContent;
+      const name = detail.querySelector("dt").textContent.trim();
       const size = detail.querySelector(".spaces__size").textContent;
       summary = name + " ? " + size;
     }
@@ -65,6 +65,15 @@ document.querySelector("[data-open-plan]").addEventListener("click", event => {
   openPreview(event, "Планировка", image);
 });
 
+document.querySelectorAll("[data-open-image]").forEach(link => {
+  link.addEventListener("click", event => {
+    const image = document.createElement("img");
+    image.src = link.href;
+    image.alt = link.dataset.imageTitle;
+    openPreview(event, image.alt, image);
+  });
+});
+
 document.querySelectorAll("[data-document]").forEach(link => {
   link.addEventListener("click", event => {
     const key = link.dataset.document;
@@ -85,87 +94,116 @@ dialog.addEventListener("close", () => {
 });
 
 const requestForm = document.querySelector("#request-form");
-const requestStatus = document.querySelector("#request-status");
-const nameField = document.querySelector("#request-name");
-const phoneField = document.querySelector("#request-phone");
-const consentField = document.querySelector("#request-consent");
+if (requestForm) enhanceRequestForm(requestForm);
 
-function validPhone(value) {
-  const phone = value.trim();
-  if (!/^\+?[\d ().\-\u2010-\u2013]+$/.test(phone)) return false;
-  const digits = phone.replace(/\D/g, "");
-  if (/^[78]\d{10}$/.test(digits) || /^[3489]\d{9}$/.test(digits)) return true;
-  return /^\+[1-9]/.test(phone) && /^\d{8,15}$/.test(digits) && digits[0] !== "7";
-}
+function enhanceRequestForm(requestForm) {
+  requestForm.noValidate = true;
+  const requestStatus = document.querySelector("#request-status");
+  const nameField = document.querySelector("#request-name");
+  const phoneField = document.querySelector("#request-phone");
+  const consentField = document.querySelector("#request-consent");
 
-const fields = [
-  {
-    control: nameField,
-    message: document.querySelector("#name-error"),
-    error: () => nameField.value.trim() ? "" : "Введите имя.",
-  },
-  {
-    control: phoneField,
-    message: document.querySelector("#phone-error"),
-    error: () => {
-      if (!phoneField.value.trim()) return "Введите номер телефона.";
-      return validPhone(phoneField.value) ? "" : "Проверьте номер. Например, +7 900 000-00-00.";
+  function validPhone(value) {
+    const phone = value.trim();
+    if (!/^\+?[\d ().\-\u2010-\u2013]+$/.test(phone)) return false;
+    const digits = phone.replace(/\D/g, "");
+    if (/^[78]\d{10}$/.test(digits) || /^[3489]\d{9}$/.test(digits)) return true;
+    return /^\+[1-9]/.test(phone) && /^\d{8,15}$/.test(digits) && digits[0] !== "7";
+  }
+
+  const fields = [
+    {
+      control: nameField,
+      message: document.querySelector("#name-error"),
+      error: () => nameField.value.trim() ? "" : "Введите имя.",
     },
-  },
-  {
-    control: consentField,
-    message: document.querySelector("#consent-error"),
-    error: () => consentField.checked ? "" : "Отметьте согласие, чтобы проверить отправку.",
-  },
-];
+    {
+      control: phoneField,
+      message: document.querySelector("#phone-error"),
+      error: () => {
+        if (!phoneField.value.trim()) return "Введите номер телефона.";
+        return validPhone(phoneField.value) ? "" : "Проверьте номер. Например, +7 900 000-00-00.";
+      },
+    },
+    {
+      control: consentField,
+      message: document.querySelector("#consent-error"),
+      error: () => consentField.checked ? "" : "Отметьте согласие, чтобы отправить заявку.",
+    },
+  ];
 
-function showFieldError(field, text) {
-  field.message.textContent = text;
-  field.message.hidden = !text;
-  if (text) {
-    field.control.setAttribute("aria-invalid", "true");
-    field.control.setAttribute("aria-describedby", field.message.id);
-  } else {
-    field.control.removeAttribute("aria-invalid");
-    field.control.removeAttribute("aria-describedby");
-  }
-}
-
-function showStatus(text) {
-  requestStatus.textContent = text;
-}
-
-fields.forEach(field => {
-  field.control.addEventListener("input", () => {
-    showStatus("");
-    if (field.control.hasAttribute("aria-invalid") && !field.error()) showFieldError(field, "");
-  });
-});
-
-[nameField, phoneField].forEach(control => {
-  control.addEventListener("blur", () => {
-    if (!control.value.trim()) return;
-    const field = fields.find(item => item.control === control);
-    showFieldError(field, field.error());
-  });
-});
-
-requestForm.addEventListener("submit", event => {
-  event.preventDefault();
-  const invalid = fields.filter(field => {
-    const text = field.error();
-    showFieldError(field, text);
-    return Boolean(text);
-  });
-
-  if (invalid.length) {
-    showStatus(invalid.length === 1 ? "Проверьте выделенное поле." : "Проверьте выделенные поля.");
-    invalid[0].control.focus();
-    return;
+  function showFieldError(field, text) {
+    field.message.textContent = text;
+    field.message.hidden = !text;
+    if (text) {
+      field.control.setAttribute("aria-invalid", "true");
+      field.control.setAttribute("aria-describedby", field.message.id);
+    } else {
+      field.control.removeAttribute("aria-invalid");
+      field.control.removeAttribute("aria-describedby");
+    }
   }
 
-  requestForm.reset();
-  showStatus("Пробная заявка заполнена. Имя и телефон никуда не отправлены.");
-});
+  function showStatus(text) {
+    requestStatus.textContent = text;
+  }
 
-document.querySelector("#request-fields").disabled = false;
+  fields.forEach(field => {
+    field.control.addEventListener("input", () => {
+      showStatus("");
+      if (field.control.hasAttribute("aria-invalid") && !field.error()) showFieldError(field, "");
+    });
+  });
+
+  [nameField, phoneField].forEach(control => {
+    control.addEventListener("blur", () => {
+      if (!control.value.trim()) return;
+      const field = fields.find(item => item.control === control);
+      showFieldError(field, field.error());
+    });
+  });
+
+  requestForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const invalid = fields.filter(field => {
+      const text = field.error();
+      showFieldError(field, text);
+      return Boolean(text);
+    });
+
+    if (invalid.length) {
+      showStatus(invalid.length === 1 ? "Проверьте выделенное поле." : "Проверьте выделенные поля.");
+      invalid[0].control.focus();
+      return;
+    }
+
+    const button = requestForm.querySelector('button[type="submit"]');
+    const submission = requestForm.elements.namedItem("submission");
+    button.disabled = true;
+    showStatus("Отправляем заявку…");
+    try {
+      const response = await fetch(requestForm.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new URLSearchParams(new FormData(requestForm)),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        const field = fields.find(item => item.control.name === result.field);
+        if (field) {
+          showFieldError(field, result.message);
+          field.control.focus();
+        }
+        showStatus(result.message || "Не удалось отправить заявку. Попробуйте ещё раз.");
+        return;
+      }
+      requestForm.reset();
+      submission.value = result.submission;
+      showStatus("Заявка получена. Свяжемся с вами по указанному номеру.");
+    } catch {
+      showStatus("Связь прервалась. Попробуйте отправить ещё раз или позвоните по номеру внизу страницы.");
+    } finally {
+      button.disabled = false;
+    }
+  });
+}

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Баня из 20-футового морского контейнера. Парная, душевая и комната отдыха на разрезе и плане с размерами.">
+  <meta name="robots" content="{{ROBOTS}}">
+  {{SOCIAL_META}}
+  <meta name="description" content="Баня из 20-футового морского контейнера. Парная, душевая и комната отдыха. План с размерами, варианты отделки и расчёт под ваш участок.">
   <meta name="theme-color" content="#f4e8da">
   <title>Баня из морского контейнера</title>
-  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/sauna-logo.png">
   <link rel="stylesheet" href="assets/tokens.css?v={{TOKENS_HASH}}">
   <link rel="stylesheet" href="assets/site.css?v={{STYLE_HASH}}">
   <script src="assets/site.js?v={{SCRIPT_HASH}}" defer></script>
@@ -19,7 +20,7 @@
     <nav class="nav" aria-label="Разделы">
       <a href="#steam">Парная</a>
       <a href="#plan">Планировка</a>
-      <a class="nav__contact" href="#request">Заявка</a>
+      <a class="nav__contact" href="#request">Связаться</a>
     </nav>
   </header>
 
@@ -27,6 +28,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero__intro frame">
         <h1 id="page-title"><span>Баня из морского</span> <span>контейнера</span></h1>
+        <p class="hero__lede">Парная, душевая и комната отдыха в одном 20-футовом корпусе.</p>
         <a class="button button--primary" href="#plan">Смотреть планировку</a>
       </div>
       <div class="hero__stage">
@@ -125,38 +127,63 @@
         </figure>
       </div>
     </section>
+    <section class="section frame features" id="features" aria-labelledby="features-title">
+      <div class="section-intro">
+        <h2 id="features-title">Комплектация и отделка</h2>
+        <p>При расчёте обсудим, чем топить баню, как её отделать и в какую сторону вывести вход и окна.</p>
+      </div>
+      <div class="features__grid">
+        <article class="feature feature--heater">
+          <div class="feature__image"><img src="assets/feature-heater.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
+          <div class="feature__copy"><h3>Парная и печь</h3><p>На плане дровяная печь и полки в два яруса. Печь подбирают под объём парной и расположение дымохода.</p></div>
+        </article>
+        <article class="feature feature--window">
+          <div class="feature__image"><img src="assets/feature-window.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
+          <div class="feature__copy"><h3>Окна и вход</h3><p>Большое окно даёт свет комнате отдыха. Сторону входа и расположение окон стоит выбрать до расчёта, с учётом участка.</p></div>
+        </article>
+        <article class="feature feature--finish">
+          <div class="feature__image"><img src="assets/feature-finish.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
+          <div class="feature__copy"><h3>Дерево и металл</h3><p>В показанном варианте снаружи деревянная обшивка и открытый стальной каркас, внутри светлая отделка.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section frame gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-intro">
+        <h2 id="gallery-title">Варианты отделки</h2>
+        <p>Визуализации с деревянной обшивкой, стальным каркасом и остеклением у входа.</p>
+      </div>
+      <div class="gallery">
+        <a class="gallery__view gallery__view--wide" href="assets/facade-a.webp" data-open-image data-image-title="Баня на светлом участке">
+          <img src="assets/facade-a-small.webp" srcset="assets/facade-a-small.webp 880w, assets/facade-a.webp 1600w" sizes="(min-width: 736px) 55vw, 92vw"
+               width="1600" height="800" loading="lazy" decoding="async" alt="">
+          <span>Общий вид на участке</span>
+        </a>
+        <a class="gallery__view" href="assets/sauna-detail.webp" data-open-image data-image-title="Дерево, сталь и вход">
+          <img src="assets/sauna-detail.webp" width="{{DETAIL_WIDTH}}" height="{{DETAIL_HEIGHT}}" loading="lazy" decoding="async" alt="">
+          <span>Обшивка и вход</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section frame faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-intro">
+        <h2 id="faq-title">Что уточнить перед заказом</h2>
+      </div>
+      <div class="faq__list">
+        <details><summary>Поместится ли баня на участке?</summary><p>Корпус на схеме занимает {{SHELL_LENGTH}} × {{SHELL_WIDTH}} м. Оставьте место для ступеней, открывания двери и подхода. Возможность установки и подъезда техники нужно обсудить по конкретному участку.</p></details>
+        <details><summary>Из чего складывается стоимость?</summary><p>На расчёт влияют состояние и комплектация корпуса, печь, окна, отделка и условия установки. Расскажите, где будет стоять баня и что вам нужно внутри.</p></details>
+        <details><summary>Что подготовить к разговору?</summary><p>Пригодятся фото места, примерные размеры свободной площадки и информация о подъезде. Если есть пожелания по расположению входа или окон, отметьте их на фото.</p></details>
+        <details><summary>Что нужно для душевой?</summary><p>Заранее обсудите, откуда подать воду и куда отвести стоки. Способ подключения зависит от участка и от того, планируете ли пользоваться баней зимой.</p></details>
+      </div>
+    </section>
+
     <section class="section frame request" id="request" aria-labelledby="request-title">
       <div class="request__intro">
-        <h2 id="request-title">Оставить заявку</h2>
-        <p>Обсудим планировку, отделку и установку бани на вашем участке.</p>
+        <h2 id="request-title">{{REQUEST_TITLE}}</h2>
+        <p>Расскажите, какой должна быть баня на вашем участке.</p>
       </div>
-      <form class="request__form" id="request-form" aria-describedby="request-note" novalidate>
-        <fieldset id="request-fields" disabled>
-          <legend class="visually-hidden">Контактные данные и согласие</legend>
-          <div class="field">
-            <label for="request-name">Имя</label>
-            <input id="request-name" type="text" autocomplete="name" required maxlength="80">
-            <p class="field__error" id="name-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="request-phone">Номер телефона</label>
-            <input id="request-phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="+7 900 000-00-00">
-            <p class="field__error" id="phone-error" hidden></p>
-          </div>
-          <div class="field consent">
-            <div class="consent__control">
-              <input id="request-consent" type="checkbox" required>
-              <label for="request-consent">Даю согласие на обработку персональных данных</label>
-            </div>
-            <a href="consent.html" data-document="consent">Текст согласия</a>
-            <p class="field__error" id="consent-error" hidden></p>
-          </div>
-          <button class="button button--primary request__submit" type="submit">Отправить заявку</button>
-        </fieldset>
-        <p class="request__note" id="request-note">Демо-форма. Можно использовать вымышленные имя и номер.</p>
-        <noscript><p>Для проверки формы включите JavaScript. Введённые данные остаются в браузере.</p></noscript>
-        <div class="form-status" id="request-status" role="status" aria-live="polite" aria-atomic="true"></div>
-      </form>
+      {{REQUEST_AREA}}
     </section>
   </main>
 
@@ -164,18 +191,23 @@
     <div class="footer__top frame">
       <div>
         <a class="footer__brand" href="#top">Контейнерная<br>баня</a>
-        <p>Эскиз бани из 20-футового морского контейнера. Комплектацию уточняют при проектировании.</p>
       </div>
+      <address class="footer__contacts">
+        <strong>Евгений Алексеев</strong>
+        <a href="tel:{{PHONE_URI}}">{{PHONE_DISPLAY}}</a>
+        <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>
+      </address>
       <nav class="footer__nav" aria-label="Разделы сайта">
         <a href="#facade">Фасад</a>
         <a href="#plan">Планировка</a>
-        <a href="#request">Оставить заявку</a>
+        <a href="#features">Комплектация</a>
+        <a href="#faq">Вопросы</a>
       </nav>
     </div>
     <div class="footer__bottom frame">
       <div class="footer__legal">
-        <a href="privacy.html" data-document="privacy">Политика конфиденциальности</a>
-        <a href="consent.html" data-document="consent">Согласие на обработку данных</a>
+        <a href="{{PRIVACY_URL}}" data-document="privacy">Политика конфиденциальности</a>
+        <a href="{{CONSENT_URL}}" data-document="consent">Согласие на обработку данных</a>
       </div>
       <a class="pill pill--light" href="#top">К началу</a>
     </div>
