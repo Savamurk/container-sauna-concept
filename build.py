@@ -1,4 +1,5 @@
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 
@@ -29,5 +30,10 @@ fields = {
     "FACADE_HEIGHT": image_dimensions["facade"],
     "LOUNGE_HEIGHT": image_dimensions["lounge"],
 }
+callouts = json.loads((root / "layout/callouts.json").read_text(encoding="utf-8"))
+for room, (x, y) in callouts.items():
+    fields[f"{room.upper()}_X"] = str(x)
+    fields[f"{room.upper()}_Y"] = str(y)
+
 template = re.sub(r"\{\{([A-Z_]+)\}\}", lambda match: fields[match[1]], template)
 (output / "index.html").write_text(template, encoding="utf-8", newline="\n")

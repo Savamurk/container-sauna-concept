@@ -1,2 +1,2 @@
-facade 800
-lounge 864
+facade 840
+lounge 792

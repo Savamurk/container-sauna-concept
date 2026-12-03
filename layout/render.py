@@ -3,6 +3,7 @@
 Run from this repository with Blender: blender -b -t 6 --python layout/render.py
 or with a Python environment providing bpy. All geometry is in geometry.py.
 """
+import json
 import math
 import random
 import sys
@@ -10,6 +11,7 @@ from pathlib import Path
 
 import bpy
 from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
 
 root = Path(__file__).resolve().parent
 sys.path.insert(0, str(root))
@@ -62,11 +64,13 @@ def material(name, hex_value, roughness=.55, metallic=0, grain=None):
         links.new(shade.outputs[0], shader.inputs["Base Color"])
     return mat
 
-steel = material("Powder-coated graphite", "353a38", .39, .47)
+steel = material("Powder-coated graphite", "29302e", .47, .30)
 section_wood = material("Cut end of timber frame", "dcbb8d", .56)
 black = material("Hinges and heater fittings", "242620", .32, .39)
 trim = material("Warm hardwood edging", "a67449", .5)
-stone = material("Shower stone", "aaa193", .85)
+stone = material("Warm shower tile", "b29c84", .78, grain=(7, 7, 7))
+siding = [material("Exterior timber " + str(i), shade, grain=(11, 18, .8))
+          for i, shade in enumerate(["945c38", "a26b44", "aa744b", "996441"])]
 pad = material("Hearth", "7a756e", .68)
 glass = material("Dark reflective glazing", "67766d", .19, .48)
 steam_woods = [material("Steam aspen " + str(i), shade, grain=(16, 16, .9))
@@ -137,6 +141,21 @@ def plank_run(back_x0, back_x1, yfront, yrear, z_bottom, z_top, options, label):
              rng.choice(options), 1.5)
 
 for room, (a, b) in ROOMS.items():
+    # The cut retains a strip of roof and lining over each room's rear wall.
+    ceiling_front = 585
+    finishes = steam_woods if room == "steam" else rest_woods
+    for x in range(a, b, 112):
+        cube("Ceiling lining at section", x + 2, min(b, x + 111), ceiling_front, iy,
+             CEILING, CEILING + 17, rng.choice(finishes), 1.5)
+    cube("Cut roof reveal", a, b, ceiling_front - 19, ceiling_front + 27,
+         CEILING + 17, lz - 24, section_wood, 5)
+    if room == "rest":
+        for x in (a + 490, b - 490):
+            cylinder("Recessed ceiling light", x, 805, CEILING - 5, 32, 12, warm)
+
+cube("Graphite cut roof edge", x0, x1, 563, y1 - 100, lz - 24, lz, steel, 4)
+
+for room, (a, b) in ROOMS.items():
     plank_run(a, b, iy, y1 - 58, FLOOR, CEILING,
               steam_woods if room == "steam" else rest_woods, room + " rear cladding")
 cube("Back outer envelope", x0, x1, y1 - 59, y1 - 11, FLOOR - 40, CEILING + 42, steel, 4)
@@ -146,15 +165,24 @@ for x in range(x0 + 85, x1 - 85, 145):
 for left in (True, False):
     xmin, xmax = (x0 + 30, -ix) if left else (ix, x1 - 30)
     finishes = steam_woods if left else rest_woods
-    front = -680 if left else -715
+    front = -950 if left else -790
     ceiling = CEILING
     for y in range(front, iy, 116):
         cube("End wood cladding", xmin, xmax, y + 1, min(iy, y + 114),
              FLOOR, ceiling, rng.choice(finishes), 2)
     cube("Sectioned end lining", xmin, xmax, front - 31, front, FLOOR, ceiling, section_wood, 4)
     ix_0 = (x0, x0 + 32) if left else (x1 - 32, x1)
-    for y in range(front + 5, iy - 30, 132):
-        cube("Steel end corrugation", *ix_0, y, y + 39, FLOOR, ceiling, steel, 2)
+    if left:
+        for y in range(front - 8, y1 - 87, 114):
+            cube("Cladding on the retained outer end", x0, x0 + 32, y,
+                 min(y1 - 87, y + 112), 160, CEILING + 22, rng.choice(siding), 2)
+        cube("Front cut post", x0 + 5, x0 + 110, front - 64, front + 42,
+             117, CEILING + 43, steel, 7)
+        cube("Left cut lintel", x0, x0 + 113, front - 62, y1 - 105,
+             CEILING + 28, lz, steel, 5)
+    else:
+        for y in range(front + 5, iy - 30, 132):
+            cube("Steel end corrugation", *ix_0, y, y + 39, FLOOR, ceiling, steel, 2)
 
 for x_left, x_right in WALLS:
     for y_min, y_max in ((-iy, PASSAGE[0]), (PASSAGE[1], iy)):
@@ -200,7 +228,10 @@ cube("Concealed steam lighting", -2770, -1000, 536, 550, FLOOR + 1025, FLOOR + 1
 
 a, b, c, d = BASE_HEATER
 cube("Noncombustible hearth", a - 91, b + 91, c - 83, d + 120, FLOOR, FLOOR + 24, pad, 13)
-cube("Wood-fired stove body", a, b, c, d, FLOOR + 54, FLOOR + 690, steel, 16)
+cube("Wood-fired stove body", a, b, c, d, FLOOR + 54, FLOOR + 680, steel, 16)
+for x in (a + 23, b - 63):
+    for y in (c + 28, d - 68):
+        cube("Stove foot", x, x + 40, y, y + 40, FLOOR + 24, FLOOR + 61, black, 5)
 cube("Firebox glass frame", a + 62, b - 62, d, d + 13, FLOOR + 125, FLOOR + 432, black, 7)
 cube("Dark stove glass", a + 88, b - 85, d + 13, d + 18, FLOOR + 164, FLOOR + 399, glass, 3)
 for index in range(24):
@@ -222,8 +253,11 @@ cube("Shower floor zone", a, b, c, d, FLOOR, FLOOR + 22, stone, 9)
 for y in range(c + 15, d, 120):
     cube("Shower floor grout", a + 6, b - 6, y, min(y + 2, d),
          FLOOR + 21, FLOOR + 23, pad, 0)
-cube("Shower back panel", a + 26, b - 26, iy - 37, iy - 13, FLOOR,
-     CEILING - 35, stone, 3)
+for z in range(FLOOR + 12, CEILING - 35, 255):
+    cube("Shower wall tile", a + 19, b - 19, iy - 38, iy - 13, z,
+         min(z + 251, CEILING - 35), stone, 2)
+cube("Linear drain", a + 140, b - 140, c + 115, c + 140,
+     FLOOR + 20, FLOOR + 25, black, 3)
 cylinder("Shower rail", -144, iy - 98, FLOOR + 1450, 13, 1110, black)
 cube("Mixer body", -258, -33, iy - 134, iy - 85, FLOOR + 930, FLOOR + 974, black, 11)
 cylinder("Overhead arm", -144, iy - 202, FLOOR + 2010, 16, 213, black, (math.pi / 2, 0, 0))
@@ -255,6 +289,10 @@ def lamp(name, position, target, power, diameter, rgb):
 lamp("Large left window", (-3.4, -5.8, 7.2), (0, 0, .9), 1700, 6.5, (1.0, .88, .74))
 lamp("Cool face fill", (4, -4, 5.5), (0, 0, 1.1), 800, 5, (.81, .89, 1))
 lamp("Soft rear light", (1, 4, 6.2), (0, 0, 1.2), 1450, 4.5, (1, .93, .83))
+lamp("Steam warm interior lighting", (-1.85, .53, 2.23), (-1.8, .96, 1.18),
+     36, 1.15, (1, .56, .28))
+lamp("Rest room light", (2.35, .10, 2.18), (2.22, .93, .81),
+     35, 1.1, (1, .86, .64))
 
 bpy.ops.mesh.primitive_plane_add(size=200)
 ground = bpy.context.object
@@ -263,26 +301,33 @@ ground.location.z = -.012
 ground.is_shadow_catcher = True
 ground.data.materials.append(material("Sand studio", "d5c5ae", .9))
 
-bpy.ops.object.camera_add(location=(2.45, -10.2, 5.1))
+bpy.ops.object.camera_add(location=(-2.48, -11, 3.64))
 camera = bpy.context.object
-camera.rotation_euler = (Vector((0, .04, 1.15)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+camera.rotation_euler = (Vector((0, .02, 1.2)) - camera.location).to_track_quat("-Z", "Y").to_euler()
 camera.data.type = "ORTHO"
-camera.data.ortho_scale = 7.52
+camera.data.ortho_scale = 7.22
 scene.camera = camera
 scene.world.use_nodes = True
 scene.world.node_tree.nodes.get("Background").inputs["Strength"].default_value = .31
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.render.film_transparent = True
-scene.render.resolution_x = 1700
-scene.render.resolution_y = 930
+scene.render.resolution_x = 1680
+scene.render.resolution_y = 864
 scene.render.resolution_percentage = 100
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 22
+scene.cycles.samples = 28
 scene.cycles.use_denoising = True
 scene.render.threads_mode = "FIXED"
 scene.render.threads = 6
 scene.view_settings.view_transform = "AgX"
 scene.render.filepath = str(Path(sys.argv[-1])) if len(sys.argv) > 1 and sys.argv[-1].endswith(".png") else str(root / "cutaway.png")
+bpy.context.view_layer.update()
+callouts = {}
+for room, (left, right) in ROOMS.items():
+    point = Vector((metres((left + right) / 2), .74, 1.72))
+    screen = world_to_camera_view(scene, camera, point)
+    callouts[room] = [round(screen.x * 100, 2), round((1 - screen.y) * 100, 2)]
+Path(scene.render.filepath).with_suffix(".json").write_text(json.dumps(callouts), encoding="utf-8")
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(scene.render.filepath).with_suffix(".blend")))
 bpy.ops.render.render(write_still=True)

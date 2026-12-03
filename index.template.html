@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Баня из 20-футового морского контейнера. Деревянный фасад, комната отдыха и планировка с парной и душевой.">
-  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="Баня из 20-футового морского контейнера. Парная, душевая и комната отдыха на разрезе и плане с размерами.">
+  <meta name="theme-color" content="#efe0d0">
   <title>Баня из морского контейнера</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/tokens.css?v={{TOKENS_HASH}}">
@@ -27,44 +27,80 @@
         <h1 id="page-title"><span>Баня из морского</span> <span>контейнера</span></h1>
         <a class="button button--primary" href="#plan">Смотреть планировку</a>
       </div>
-      <img class="hero__image" src="assets/facade-a.webp"
-           srcset="assets/facade-a-small.webp 880w, assets/facade-a.webp 1600w"
-           sizes="(min-width: 1632px) 1568px, 98vw" width="1600" height="{{FACADE_HEIGHT}}" fetchpriority="high"
-           alt="Баня с деревянным фасадом и графитовым стальным каркасом на участке среди берёз.">
+      <div class="hero__stage">
+        <div class="model">
+          <img class="model__image" src="assets/cutaway-b.webp"
+               srcset="assets/cutaway-b-small.webp 840w, assets/cutaway-b.webp 1680w"
+               sizes="(min-width: 1680px) 1680px, 100vw" width="1680" height="864" fetchpriority="high"
+               alt="Размерный разрез 20-футового контейнера. Слева парная с печью и двумя полками, в центре душевая с проходом, справа комната отдыха со столом, скамьёй и входом с улицы.">
+          <div class="model__label model__label--steam" style="--room-x: {{STEAM_X}}%; --room-y: {{STEAM_Y}}%">
+            <a href="#steam">Парная</a>
+          </div>
+          <div class="model__label model__label--shower" style="--room-x: {{SHOWER_X}}%; --room-y: {{SHOWER_Y}}%">
+            <a href="#shower">Душевая</a>
+          </div>
+          <div class="model__label model__label--rest" style="--room-x: {{REST_X}}%; --room-y: {{REST_Y}}%">
+            <a href="#rest">Комната отдыха</a>
+          </div>
+        </div>
+        <img class="hero__trace" src="assets/hero-plan-b.webp" width="720" height="202" alt="">
+      </div>
     </section>
 
-    <section class="section frame" id="inside" aria-labelledby="inside-title">
-      <h2 id="inside-title">Внутри бани</h2>
-      <div class="inside-spread">
-        <figure class="inside-spread__room">
-          <img src="assets/lounge-a.webp"
-               srcset="assets/lounge-a-small.webp 648w, assets/lounge-a.webp 1296w"
-               sizes="(min-width: 1632px) 991px, 60vw" width="1296" height="{{LOUNGE_HEIGHT}}" loading="lazy" decoding="async"
-               alt="Деревянные скамьи и стол в комнате с большим окном в сад.">
-          <figcaption>Комната отдыха</figcaption>
-        </figure>
-        <img class="inside-spread__detail" src="assets/wood-a.webp" width="675" height="900" loading="lazy" decoding="async" alt="">
+    <section class="facade" id="facade" aria-labelledby="facade-title">
+      <svg class="facade__shape" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="facade-wave-desktop" clipPathUnits="objectBoundingBox">
+            <path d="M 0 .30 C .32 -.045 .51 .32 1 0 V 1 H 0 Z"/>
+          </clipPath>
+          <clipPath id="facade-wave-mobile" clipPathUnits="objectBoundingBox">
+            <path d="M 0 .125 C .29 -.014 .54 .139 1 0 V 1 H 0 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="facade__visual">
+        <img src="assets/facade-b.webp"
+             srcset="assets/facade-b-small.webp 840w, assets/facade-b.webp 1680w"
+             sizes="100vw" width="1680" height="{{FACADE_HEIGHT}}" loading="lazy" decoding="async"
+             alt="Баня на садовом участке. Перед входом деревянные ступени, справа большое окно комнаты отдыха.">
+      </div>
+      <div class="facade__inner frame">
+        <div class="facade__copy">
+          <h2 id="facade-title">Фасад <span>бани</span></h2>
+          <p>Деревянная обшивка, стальной каркас и большое окно в комнате отдыха.</p>
+        </div>
       </div>
     </section>
 
     <section class="section frame" id="plan" aria-labelledby="plan-title">
       <div class="plan-title">
-        <h2 id="plan-title">Планировка</h2>
+        <h2 id="plan-title">Что помещается внутри</h2>
         <p>Вход ведёт в комнату отдыха. Дальше по проходу идут душевая и парная.</p>
       </div>
       <div class="plan-spread">
-        <figure class="drawing">
-          <img src="assets/concept-layout-v2.webp" width="1536" height="830" loading="lazy" decoding="async"
-               alt="Вид сверху. Слева парная с двумя полками и печью, посередине душевая, справа комната отдыха со столом и входом.">
-          <figcaption><strong>{{SHELL_LENGTH}} × {{SHELL_WIDTH}} м</strong> по внешнему контуру</figcaption>
+        <div>
+          <figure class="drawing">
+            <img src="assets/concept-layout-b.webp" width="1536" height="830" loading="lazy" decoding="async"
+                 alt="План сверху. Печь и два полка в парной, душевая зона у задней стены, стол и скамья в комнате отдыха. Дуги показывают открывание дверей в сторону выхода.">
+            <figcaption><strong>{{SHELL_LENGTH}} × {{SHELL_WIDTH}} м</strong> по внешнему контуру</figcaption>
+          </figure>
+          <dl class="spaces">
+            <div id="steam" tabindex="-1">
+              <dt>Парная</dt><dd>{{STEAM_LENGTH}} × {{INNER_WIDTH}} м</dd>
+            </div>
+            <div id="shower" tabindex="-1">
+              <dt>Душевая</dt><dd>{{SHOWER_LENGTH}} × {{INNER_WIDTH}} м</dd>
+            </div>
+            <div id="rest" tabindex="-1">
+              <dt>Комната отдыха</dt><dd>{{REST_LENGTH}} × {{INNER_WIDTH}} м</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="rest">
+          <img src="assets/lounge-v2.webp" width="990" height="{{LOUNGE_HEIGHT}}" loading="lazy" decoding="async"
+               alt="Вариант отделки комнаты отдыха. Светлое дерево, стол со скамьёй и дневной свет со стороны остекления.">
+          <figcaption>Дерево и дневной свет в комнате отдыха</figcaption>
         </figure>
-        <dl class="spaces">
-          <div id="steam" tabindex="-1">
-            <dt>Парная</dt><dd>{{STEAM_LENGTH}} × {{INNER_WIDTH}} м</dd>
-          </div>
-          <div><dt>Душевая</dt><dd>{{SHOWER_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
-          <div><dt>Комната отдыха</dt><dd>{{REST_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
-        </dl>
       </div>
     </section>
   </main>
