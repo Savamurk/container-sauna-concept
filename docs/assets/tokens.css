@@ -1,105 +1,56 @@
 @font-face {
   font-family: "Golos Text";
-  src: url("golos-cyrillic.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
+  src: url("golos-cyrillic-display.woff2") format("woff2");
+  font-weight: 400 900;
   font-display: swap;
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
   font-family: "Golos Text";
-  src: url("golos-latin.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Golos Text";
-  src: url("golos-cyrillic-semibold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 650;
-  font-display: swap;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: "Golos Text";
-  src: url("golos-latin-semibold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 650;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Manrope";
-  src: url("manrope-cyrillic.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-@font-face {
-  font-family: "Manrope";
-  src: url("manrope-latin.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
+  src: url("golos-latin-display.woff2") format("woff2");
+  font-weight: 400 900;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-  --font-body: "Golos Text", Arial, sans-serif;
-  --font-display: "Manrope", "Golos Text", Arial, sans-serif;
-  --paper: #eee7da;
-  --ink: #252a27;
-  --muted: #5c4e43;
-  --line: #c5b5a3;
-  --plan: #e3d9c9;
-  --measure-line: #887764;
-  --dark: #262e29;
-  --on-dark: #f7eee2;
-  --on-dark-muted: #e5d8c8;
-  --accent: #934a2d;
-  --accent-dark: #783820;
-  --accent-deep: #652c19;
-  --on-accent: #fff6ea;
-  --frame: 84rem;
-  --gutter: clamp(1rem, 4vw, 3.5rem);
-  --section-gap: clamp(3rem, 6.2vw, 6rem);
-  --spread-gap: clamp(1.35rem, 4vw, 4rem);
-  --hero-top: clamp(2.05rem, 4.2vw, 4rem);
-  --hero-image-height: clamp(29rem, 58vh, 43rem);
-  --hero-picture-gap: clamp(1.2rem, 3vw, 2.25rem);
-  --strip-padding: clamp(1.75rem, 4.6vw, 4.5rem);
-  --masthead: 4.5rem;
-  --nav-gap: clamp(.65rem, 3.2vw, 2rem);
-  --space-1: .35rem;
-  --space-2: .67rem;
+  --font: "Golos Text", Arial, sans-serif;
+  --paper: #f6f1e8;
+  --ink: #252017;
+  --muted: #554e42;
+  --accent: #566b3b;
+  --accent-hover: #435531;
+  --on-accent: #fffcf4;
+  --plan-surface: #eee5d6;
+  --selection: #e3e9d9;
+  --line: #cfc4b2;
+  --frame: 96rem;
+  --gutter: clamp(1rem, 4.2vw, 4.25rem);
+  --section-gap: clamp(1.65rem, 3.35vw, 3.5rem);
+  --masthead: clamp(3.75rem, 6.45vw, 6.5rem);
+  --nav-gap: clamp(.65rem, 4.55vw, 4.6rem);
+  --hero-top: clamp(.8rem, 1.32vw, 1.35rem);
+  --hero-bottom: clamp(1.5rem, 4.35vw, 4.45rem);
+  --hero-bleed: clamp(.9rem, 2.67vw, 2.7rem);
+  --grid-gap: clamp(.65rem, 2.25vw, 2.3rem);
+  --space-1: .45rem;
+  --space-2: .75rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2rem;
-  --text-size: clamp(1rem, 1.45vw, 1.16rem);
-  --nav-size: clamp(.82rem, 1.2vw, 1rem);
-  --caption-size: clamp(.79rem, 1.15vw, .93rem);
-  --button-size: .9rem;
-  --display-size: clamp(2.53rem, 6.15vw, 5.85rem);
-  --heading-size: clamp(2.2rem, 4.65vw, 4.3rem);
-  --tracking: -.049em;
-  --mark-width: 1.45rem;
-  --mark-height: .95rem;
-  --picto-size: 1.14rem;
-  --radius-small: .23rem;
-  --radius-picture: clamp(2rem, 6vw, 5.5rem);
-  --radius-curve: clamp(2.6rem, 8vw, 7.2rem);
-  --radius-button: 2rem;
-  --hit: 2.85rem;
-  --stroke: 1px;
-  --focus-stroke: 2px;
+  --radius-picture: clamp(.85rem, 1.65vw, 1.675rem);
+  --radius-button: clamp(.7rem, 1.4vw, 1.42rem);
+  --display: clamp(1.86rem, 9.48vw, 9.6rem);
+  --heading: clamp(2.05rem, 6.85vw, 6.95rem);
+  --body: clamp(1rem, 1.5vw, 1.2rem);
+  --meta: clamp(.78rem, 1.9vw, 1.9rem);
+  --brand-size: clamp(.88rem, 2.34vw, 2.35rem);
+  --button-font: clamp(1rem, 2.3vw, 2.34rem);
+  --button-height: clamp(2.85rem, 5.9vw, 6rem);
+  --heading-weight: 790;
+  --heading-tracking: -.018em;
+  --focus: 2px solid var(--accent-hover);
   --focus-offset: 4px;
-  --ease: 175ms ease;
+  --transition: 160ms ease;
 }
