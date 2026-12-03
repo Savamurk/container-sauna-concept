@@ -1,12 +1,22 @@
 "use strict";
 
+const navLinks = document.querySelectorAll(".nav a");
 const roomLinks = document.querySelectorAll("[data-room-link]");
 const roomRegions = document.querySelectorAll("[data-room-region]");
 const roomDetails = document.querySelectorAll("[data-room-detail]");
 const planSelection = document.querySelector("#plan-selection");
 
 function reflectRoom() {
-  const room = window.location.hash.slice(1);
+  const hash = window.location.hash;
+  const room = hash.slice(1);
+  const section = ["shower", "rest"].includes(room) ? "#plan" : hash;
+  navLinks.forEach(link => {
+    if (link.hash === section) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
   roomLinks.forEach(link => {
     if (link.dataset.roomLink === room) {
       link.setAttribute("aria-current", "location");
