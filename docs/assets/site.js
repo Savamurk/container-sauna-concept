@@ -1,33 +1,50 @@
 "use strict";
 
 const menu = document.querySelector("#site-menu");
-const menuToggle = menu.querySelector("summary");
+const menuTrigger = document.querySelector("#menu-trigger");
 
-menu.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const destination = document.getElementById(link.hash.slice(1));
-    const heading = destination?.querySelector("h2");
-    if (!heading) return;
+if (typeof menu.showModal === "function") {
+  const closeMenu = menu.querySelector(".menu-screen__close");
+  let destination = "";
 
-    event.preventDefault();
-    menu.open = false;
-    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-    destination.scrollIntoView();
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
+  menuTrigger.hidden = false;
+  document.querySelector("#menu-fallback").hidden = true;
+  menuTrigger.addEventListener("click", () => {
+    destination = "";
+    menu.showModal();
+    menuTrigger.setAttribute("aria-expanded", "true");
+    document.documentElement.classList.add("menu-open");
   });
-});
 
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || !menu.open) return;
-  menu.open = false;
-  menuToggle.focus();
-});
+  closeMenu.addEventListener("click", () => menu.close());
+  menu.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      destination = link.hash;
+      menu.close();
+    });
+  });
 
-document.addEventListener("click", event => {
-  if (!menu.contains(event.target)) menu.open = false;
-});
+  menu.addEventListener("close", () => {
+    document.documentElement.classList.remove("menu-open");
+    menuTrigger.setAttribute("aria-expanded", "false");
+    if (!destination) {
+      menuTrigger.focus({ preventScroll: true });
+      return;
+    }
+
+    const section = document.getElementById(destination.slice(1));
+    if (!section) return;
+    if (location.hash !== destination) history.pushState(null, "", destination);
+    section.scrollIntoView();
+    const heading = section.querySelector("h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  });
+}
 
 const planSwitch = document.querySelector(".plan-switch");
 const planButtons = Array.from(planSwitch.querySelectorAll("button"));
@@ -89,6 +106,10 @@ if (requestForm) enhanceRequestForm(requestForm);
 
 function enhanceRequestForm(requestForm) {
   requestForm.noValidate = true;
+  const email = requestForm.dataset.email;
+  const requestNote = requestForm.querySelector(".request__note");
+  const button = requestForm.querySelector('button[type="submit"]');
+  if (email) button.disabled = false;
   const requestStatus = document.querySelector("#request-status");
   const nameField = document.querySelector("#request-name");
   const phoneField = document.querySelector("#request-phone");
@@ -142,6 +163,7 @@ function enhanceRequestForm(requestForm) {
   fields.forEach(field => {
     field.control.addEventListener("input", () => {
       showStatus("");
+      if (requestNote) requestNote.hidden = false;
       if (field.control.hasAttribute("aria-invalid") && !field.error()) showFieldError(field, "");
     });
   });
@@ -168,7 +190,21 @@ function enhanceRequestForm(requestForm) {
       return;
     }
 
-    const button = requestForm.querySelector('button[type="submit"]');
+    if (email) {
+      const subject = encodeURIComponent("Заявка на баню из морского контейнера");
+      const message = [
+        "Имя: " + nameField.value.trim().replace(/[\r\n]+/g, " "),
+        "Телефон: " + phoneField.value.trim(),
+        "",
+        "Даю согласие на обработку данных для ответа на эту заявку.",
+      ].join("\r\n");
+      const mailto = "mailto:" + email + "?subject=" + subject + "&body=" + encodeURIComponent(message);
+      requestNote.hidden = true;
+      showStatus("Отправьте письмо в почтовом приложении.");
+      window.location.assign(mailto);
+      return;
+    }
+
     const submission = requestForm.elements.namedItem("submission");
     button.disabled = true;
     showStatus("Отправляем заявку…");

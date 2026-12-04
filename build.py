@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 import re
 from shutil import copytree
-from urllib.parse import quote
 
 from layout.geometry import SHELL, CLEAR, validate
 from layout.draw_options import PLANS, write_plans
@@ -31,7 +30,6 @@ fields = {
     "PHONE_URI": escape(contact["phone_uri"]),
     "PHONE_DISPLAY": escape(contact["phone"]),
     "CONTACT_EMAIL": escape(contact["email"]),
-    "MAIL_SUBJECT": quote("Вопрос по контейнерной бане"),
     "DETAIL_WIDTH": "1000",
     "DETAIL_HEIGHT": "750",
     "SHELL_LENGTH": metres(SHELL[0]),
@@ -64,7 +62,7 @@ def paragraph(text):
 
 def legal_documents(live):
     address = "%%SITE_URL%%" if live else contact["preview_url"]
-    operator = "%%OPERATOR_NAME%%%%OPERATOR_DETAILS%%" if live else "владелец сайта «Контейнерная баня»"
+    operator = "%%OPERATOR_NAME%%%%OPERATOR_DETAILS%%" if live else "владелец сайта «Баня из морского контейнера»"
     email = escape(contact["email"])
     contact_line = f'<p>Связаться по вопросам обработки данных можно по адресу <a href="mailto:{email}">{email}</a>.</p>'
     header = paragraph(f"Оператор: {operator}. Адрес сайта: {address}.")
@@ -83,11 +81,12 @@ def legal_documents(live):
         ]
     else:
         privacy = [
-            "На этой версии сайта для вопросов по планировке, цене и установке бани доступны телефон и электронная почта. Сайт не принимает заявки через форму.",
-            "Если вы сами звоните или пишете, оператор использует сообщённые вами контактные данные и содержание письма, чтобы ответить и обсудить ваш запрос. Данные можно уточнить или попросить удалить, если закон не требует дальнейшего хранения.",
+            "Эта политика относится к обращениям по изготовлению и установке бань из морских контейнеров. Если заполнить форму, браузер подготовит письмо с именем и телефоном в вашем почтовом приложении. Сведения поступят владельцу, если вы сами отправите письмо.",
+            "Владелец использует данные, чтобы ответить на обращение и обсудить планировку и расчёт. Сведения хранятся в почтовой переписке на время работы с обращением, если закон не требует иного. Можно запросить сведения об обработке, уточнить данные или отозвать согласие.",
         ]
         consent = [
-            "На этой версии сайта нет формы, через которую нужно дать согласие оператору. Для консультации можно позвонить по указанному на сайте телефону или написать письмо.",
+            "Если я отправлю письмо из формы, я даю владельцу сайта согласие обработать моё имя и телефон для ответа на обращение по бане.",
+            "Согласие распространяется на получение и хранение сведений в переписке, использование для ответа, уточнение и удаление. Согласие действует до решения вопроса или до отзыва. Отозвать его можно письмом на адрес ниже.",
         ]
     return {
         "privacy": ("Политика конфиденциальности", header + "".join(map(paragraph, privacy)) + contact_line),
@@ -112,9 +111,24 @@ def build_pages(directory, live=False):
         "SOCIAL_META": social,
         "PRIVACY_URL": "privacy.php" if live else "privacy.html",
         "CONSENT_URL": "consent.php" if live else "consent.html",
-        "REQUEST_TITLE": "Оставить заявку" if live else "Обсудим вашу баню",
-        "REQUEST_AREA": render((root / ("request.template.html" if live else "contact.template.html")).read_text(encoding="utf-8"), fields),
     }
+    form = {
+        "FORM_ATTRIBUTES": 'action="request.php"' if live else f'action="#request" data-email="{fields["CONTACT_EMAIL"]}"',
+        "SERVER_FIELDS": (
+            '<input type="hidden" name="csrf" value="%%CSRF%%">\n'
+            '  <input type="hidden" name="submission" value="%%SUBMISSION%%">\n'
+            '  <input type="hidden" name="consent_version" value="%%CONSENT_VERSION%%">\n'
+            '  <div class="visually-hidden" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>'
+        ) if live else "",
+        "SUBMIT_LABEL": "Отправить заявку" if live else "Открыть письмо с заявкой",
+        "PREVIEW_DISABLED": "" if live else " disabled",
+        "FORM_NOTE": "" if live else (
+            '<p class="request__note">Откроется почтовое приложение.</p>'
+            f'<noscript><p>Напишите на <a href="mailto:{fields["CONTACT_EMAIL"]}">{fields["CONTACT_EMAIL"]}</a>.</p></noscript>'
+        ),
+    }
+    request = render((root / "request.template.html").read_text(encoding="utf-8"), {**values, **form})
+    values["REQUEST_AREA"] = "\n        ".join(line.rstrip() for line in request.splitlines() if line.strip())
     legal_template = (root / "legal.template.html").read_text(encoding="utf-8")
     for slug, (title, content) in legal_documents(live).items():
         values[f"{slug.upper()}_TEXT"] = content

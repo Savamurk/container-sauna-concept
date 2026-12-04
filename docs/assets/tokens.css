@@ -39,6 +39,9 @@
   --accent-hover: #752616;
   --focus-color: #8c2e18;
   --dark-hover: #334642;
+  --menu-solid: #172522f5;
+  --menu-scrim: #172522cc;
+  --menu-blur: 16px;
   --error: #832e20;
   --touch: 2.75rem;
   --frame: 80rem;

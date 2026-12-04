@@ -1,30 +1,30 @@
-<form class="request__form" id="request-form" action="request.php" method="post">
-        <input type="hidden" name="csrf" value="%%CSRF%%">
-        <input type="hidden" name="submission" value="%%SUBMISSION%%">
-        <input type="hidden" name="consent_version" value="%%CONSENT_VERSION%%">
-        <div class="visually-hidden" aria-hidden="true"><label>Сайт <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <fieldset id="request-fields">
-          <legend class="visually-hidden">Контактные данные и согласие</legend>
-          <div class="field">
-            <label for="request-name">Имя</label>
-            <input id="request-name" name="name" type="text" autocomplete="name" required maxlength="80">
-            <p class="field__error" id="name-error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="request-phone">Номер телефона</label>
-            <input id="request-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="+7 900 000-00-00">
-            <p class="field__error" id="phone-error" hidden></p>
-          </div>
-          <div class="field consent">
-            <div class="consent__control">
-              <input id="request-consent" name="consent" value="yes" type="checkbox" required>
-              <label for="request-consent">Даю согласие на обработку персональных данных</label>
-            </div>
-            <a href="consent.php" data-document="consent">Текст согласия</a>
-            <p class="field__error" id="consent-error" hidden></p>
-          </div>
-          <button class="button button--primary request__submit" type="submit">Отправить заявку</button>
-        </fieldset>
-        <p class="request__note">Укажите номер, по которому вам удобно принять звонок.</p>
-        <div class="form-status" id="request-status" role="status" aria-live="polite" aria-atomic="true"></div>
-      </form>
+<form class="request__form" id="request-form" {{FORM_ATTRIBUTES}} method="post">
+  {{SERVER_FIELDS}}
+  <fieldset class="request__fields">
+    <legend class="visually-hidden">Контактные данные</legend>
+    <div class="field">
+      <label for="request-name">Имя</label>
+      <input id="request-name" name="name" type="text" autocomplete="name" required maxlength="80">
+      <p class="field__error" id="name-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="request-phone">Телефон</label>
+      <input id="request-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="+7 (___) ___-__-__">
+      <p class="field__error" id="phone-error" hidden></p>
+    </div>
+  </fieldset>
+  <div class="field consent">
+    <div class="consent__control">
+      <input id="request-consent" name="consent" value="yes" type="checkbox" required>
+      <label for="request-consent">Даю согласие на обработку персональных данных</label>
+    </div>
+    <div class="consent__links">
+      <a href="{{CONSENT_URL}}" data-document="consent">Текст согласия</a>
+      <a href="{{PRIVACY_URL}}" data-document="privacy">Политика конфиденциальности</a>
+    </div>
+    <p class="field__error" id="consent-error" hidden></p>
+  </div>
+  <button class="button button--primary request__submit" type="submit"{{PREVIEW_DISABLED}}>{{SUBMIT_LABEL}}</button>
+  {{FORM_NOTE}}
+  <div class="form-status" id="request-status" role="status" aria-live="polite" aria-atomic="true"></div>
+</form>

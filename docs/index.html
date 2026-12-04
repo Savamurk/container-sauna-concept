@@ -13,33 +13,26 @@
   <meta name="description" content="Баня из 20-футового морского контейнера. Парная, душевая и комната отдыха. План с размерами, варианты отделки и расчёт под ваш участок.">
   <meta name="theme-color" content="#fffdf9">
   <title>Баня из морского контейнера</title>
-  <link rel="icon" type="image/png" href="assets/ember-mark.png">
-  <link rel="stylesheet" href="assets/tokens.css?v=56164efb08">
-  <link rel="stylesheet" href="assets/site.css?v=1fc2b7bbce">
-  <script src="assets/site.js?v=0a785b7b54" defer></script>
+  <link rel="icon" type="image/png" href="assets/banya-sign.png">
+  <link rel="stylesheet" href="assets/tokens.css?v=1c64b6b912">
+  <link rel="stylesheet" href="assets/site.css?v=4b2f99914f">
+  <script src="assets/site.js?v=3d5d6b0056" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#content">К содержанию</a>
   <header class="masthead">
     <div class="masthead__inner frame">
-      <a class="wordmark" href="#top" aria-label="На главную"><img src="assets/ember-mark.png" width="96" height="96" alt=""></a>
+      <a class="wordmark" href="#top" aria-label="На главную"><img src="assets/banya-sign.png" width="120" height="120" alt=""></a>
       <nav class="nav" aria-label="Быстрые ссылки">
         <a href="#plan">Планировки</a>
         <a href="#features">Комплектация</a>
       </nav>
       <div class="masthead__actions">
         <a class="button button--primary masthead__contact" href="#request">Обсудить баню</a>
-        <details class="menu" id="site-menu">
-          <summary><span>Меню</span><span class="menu__icon" aria-hidden="true"></span></summary>
-          <nav class="menu__links" aria-label="Меню сайта">
-            <a href="#facade">Баня снаружи</a>
-            <a href="#plan">Планировки</a>
-            <a href="#features">Комплектация</a>
-            <a href="#gallery">Отделка</a>
-            <a href="#faq">Частые вопросы</a>
-            <a href="#request">Контакты</a>
-          </nav>
-        </details>
+        <button class="pill menu-trigger" type="button" id="menu-trigger" aria-controls="site-menu" aria-expanded="false" hidden>
+          Меню<span class="menu__icon" aria-hidden="true"></span>
+        </button>
+        <a class="pill" href="#footer-links" id="menu-fallback">Меню</a>
       </div>
     </div>
   </header>
@@ -100,7 +93,7 @@
       <div class="frame">
         <div class="section-intro">
           <h2 id="plan-title">Планировки бани</h2>
-          <p>Три варианта для корпуса 6,06 × 2,44 м.</p>
+          <p>Эскизы для корпуса 6,06 × 2,44 м.</p>
         </div>
         <div class="plan-switch" hidden aria-label="Варианты планировки" role="group">
           <button type="button" aria-pressed="true" aria-controls="plan-shower">С душевой</button>
@@ -116,14 +109,13 @@
             </div>
             <figure class="plan-figure">
               <img src="assets/plan-shower.svg" width="660" height="240" loading="lazy" alt="Вход с длинной стороны в комнату отдыха. Слева от неё душевая и парная.">
-              <figcaption>Эскиз. Размеры после отделки.</figcaption>
             </figure>
             <dl class="plan-rooms">
               <div><dt id="steam">Парная</dt><dd>2,00 × 2,15 м</dd></div>
               <div><dt id="shower">Душевая</dt><dd>1,25 × 2,15 м</dd></div>
               <div><dt id="rest">Комната отдыха</dt><dd>2,25 × 2,15 м</dd></div>
             </dl>
-            <figure class="plan-photo"><img src="assets/lounge-v2.webp" width="990" height="792" loading="lazy" alt="Светлая комната отдыха со скамьёй и большим окном"><figcaption>Визуализация комнаты отдыха</figcaption></figure>
+            <figure class="plan-photo"><img src="assets/lounge-v2.webp" width="990" height="792" loading="lazy" alt="Светлая комната отдыха со скамьёй и большим окном"></figure>
           </article>
 
           <article class="plan-option" id="plan-lounge" aria-labelledby="plan-lounge-title">
@@ -133,13 +125,12 @@
             </div>
             <figure class="plan-figure">
               <img src="assets/plan-lounge.svg" width="660" height="240" loading="lazy" alt="Два помещения. Слева парная, справа большая комната отдыха с входом с длинной стороны.">
-              <figcaption>Эскиз. Размеры после отделки.</figcaption>
             </figure>
             <dl class="plan-rooms">
               <div><dt>Парная</dt><dd>2,45 × 2,15 м</dd></div>
               <div><dt>Комната отдыха</dt><dd>3,15 × 2,15 м</dd></div>
             </dl>
-            <figure class="plan-photo"><img src="assets/plan-lounge-interior.webp" width="900" height="600" loading="lazy" alt="Удлинённая комната отдыха со столом, скамьёй и местом для одежды"><figcaption>Визуализация просторной комнаты</figcaption></figure>
+            <figure class="plan-photo"><img src="assets/plan-lounge-interior.webp" width="900" height="600" loading="lazy" alt="Удлинённая комната отдыха со столом, скамьёй и местом для одежды"></figure>
           </article>
 
           <article class="plan-option" id="plan-vestibule" aria-labelledby="plan-vestibule-title">
@@ -149,7 +140,6 @@
             </div>
             <figure class="plan-figure">
               <img src="assets/plan-vestibule.svg" width="660" height="240" loading="lazy" alt="Из отдельного тамбура справа проход в комнату отдыха, затем в душевую и парную слева.">
-              <figcaption>Эскиз. Размеры после отделки.</figcaption>
             </figure>
             <dl class="plan-rooms">
               <div><dt>Парная</dt><dd>1,80 × 2,15 м</dd></div>
@@ -157,19 +147,17 @@
               <div><dt>Комната отдыха</dt><dd>1,50 × 2,15 м</dd></div>
               <div><dt>Тамбур</dt><dd>1,15 × 2,15 м</dd></div>
             </dl>
-            <figure class="plan-photo"><img src="assets/plan-entry-interior.webp" width="900" height="600" loading="lazy" alt="Компактный тамбур со скамьёй, вешалкой и проходом в комнату отдыха"><figcaption>Визуализация тамбура</figcaption></figure>
+            <figure class="plan-photo"><img src="assets/plan-entry-interior.webp" width="900" height="600" loading="lazy" alt="Компактный тамбур со скамьёй, вешалкой и проходом в комнату отдыха"></figure>
           </article>
         </div>
-        <p class="plan-note">Положение входа, окон и размеры уточняются при замере контейнера.</p>
       </div>
     </section>
 
     <section class="section features-wrap" id="features" aria-labelledby="features-title">
       <div class="frame features">
         <div class="section-intro">
-          <h2 id="features-title">Комплектация и отделка</h2>
-          <p>При расчёте обсудим, чем топить баню, как её отделать и в какую сторону вывести вход и окна.</p>
-        </div>
+          <h2 id="features-title">Комплектация</h2>
+          </div>
         <div class="features__grid">
           <article class="feature feature--heater">
             <div class="feature__image"><img src="assets/feature-heater.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
@@ -190,18 +178,15 @@
     <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
       <div class="frame">
         <div class="section-intro">
-          <h2 id="gallery-title">Варианты отделки</h2>
-          <p>Визуализации с деревянной обшивкой, стальным каркасом и остеклением у входа.</p>
+          <h2 id="gallery-title">Отделка</h2>
         </div>
         <div class="gallery">
           <figure class="gallery__view gallery__view--wide">
             <img src="assets/facade-a-small.webp" srcset="assets/facade-a-small.webp 880w, assets/facade-a.webp 1600w" sizes="(min-width: 736px) 55vw, 92vw"
                  width="1600" height="800" loading="lazy" decoding="async" alt="Баня на светлом участке">
-            <figcaption>Общий вид на участке</figcaption>
           </figure>
           <figure class="gallery__view">
             <img src="assets/sauna-detail.webp" width="1000" height="750" loading="lazy" decoding="async" alt="Дерево, сталь и вход">
-            <figcaption>Обшивка и вход</figcaption>
           </figure>
         </div>
       </div>
@@ -210,10 +195,10 @@
     <section class="section faq faq-wrap" id="faq" aria-labelledby="faq-title">
       <div class="frame">
         <div class="section-intro">
-          <h2 id="faq-title">Что уточнить перед заказом</h2>
+          <h2 id="faq-title">Частые вопросы</h2>
         </div>
         <div class="faq__list">
-          <details><summary>Поместится ли баня на участке?</summary><p>Корпус на схеме занимает 6,06 × 2,44 м. Оставьте место для ступеней, открывания двери и подхода. Возможность установки и подъезда техники нужно обсудить по конкретному участку.</p></details>
+          <details><summary>Поместится ли баня на участке?</summary><p>Корпус на схеме занимает 6,06 × 2,44 м. Оставьте место для ступеней, открывания двери и подхода. Для доставки нужен подъезд к месту установки.</p></details>
           <details><summary>Из чего складывается стоимость?</summary><p>На расчёт влияют состояние и комплектация корпуса, печь, окна, отделка и условия установки. Расскажите, где будет стоять баня и что вам нужно внутри.</p></details>
           <details><summary>Что подготовить к разговору?</summary><p>Пригодятся фото места, примерные размеры свободной площадки и информация о подъезде. Если есть пожелания по расположению входа или окон, отметьте их на фото.</p></details>
           <details><summary>Что нужно для душевой?</summary><p>Заранее обсудите, откуда подать воду и куда отвести стоки. Способ подключения зависит от участка и от того, планируете ли пользоваться баней зимой.</p></details>
@@ -224,45 +209,103 @@
     <section class="section request-wrap" id="request" aria-labelledby="request-title">
       <div class="frame request">
         <div class="request__intro">
-          <h2 id="request-title">Обсудим вашу баню</h2>
-          <p>Расскажите, какой должна быть баня на вашем участке.</p>
+          <h2 id="request-title">Оставить заявку</h2>
+          <p>Евгений свяжется с вами, чтобы обсудить планировку и расчёт.</p>
         </div>
-        <div class="request__form contact-card">
-  <h3>Связаться с Евгением</h3>
-  <p>Позвоните или напишите. Для расчёта пригодятся размеры площадки и пара фотографий участка.</p>
-  <a class="button button--primary request__submit" href="tel:+79167364244">Позвонить +7 (916) 736-42-44</a>
-  <a class="pill" href="mailto:laserjet10102009@yandex.ru?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%B9%D0%BD%D0%B5%D1%80%D0%BD%D0%BE%D0%B9%20%D0%B1%D0%B0%D0%BD%D0%B5">Написать на почту</a>
-</div>
-
+        <form class="request__form" id="request-form" action="#request" data-email="laserjet10102009@yandex.ru" method="post">
+          <fieldset class="request__fields">
+            <legend class="visually-hidden">Контактные данные</legend>
+            <div class="field">
+              <label for="request-name">Имя</label>
+              <input id="request-name" name="name" type="text" autocomplete="name" required maxlength="80">
+              <p class="field__error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="request-phone">Телефон</label>
+              <input id="request-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="+7 (___) ___-__-__">
+              <p class="field__error" id="phone-error" hidden></p>
+            </div>
+          </fieldset>
+          <div class="field consent">
+            <div class="consent__control">
+              <input id="request-consent" name="consent" value="yes" type="checkbox" required>
+              <label for="request-consent">Даю согласие на обработку персональных данных</label>
+            </div>
+            <div class="consent__links">
+              <a href="consent.html" data-document="consent">Текст согласия</a>
+              <a href="privacy.html" data-document="privacy">Политика конфиденциальности</a>
+            </div>
+            <p class="field__error" id="consent-error" hidden></p>
+          </div>
+          <button class="button button--primary request__submit" type="submit" disabled>Открыть письмо с заявкой</button>
+          <p class="request__note">Откроется почтовое приложение.</p><noscript><p>Напишите на <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></noscript>
+          <div class="form-status" id="request-status" role="status" aria-live="polite" aria-atomic="true"></div>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="section footer">
-    <div class="footer__top frame">
-      <div>
-        <a class="footer__brand" href="#top" aria-label="К началу страницы"><img src="assets/ember-mark.png" width="96" height="96" alt=""></a>
+  <footer class="footer">
+    <div class="frame">
+      <div class="footer__top">
+        <a class="footer__brand" href="#top" aria-label="К началу страницы">
+          <img src="assets/banya-sign.png" width="120" height="120" alt="">
+        </a>
+        <div class="footer__group" id="footer-links">
+          <h2>Разделы</h2>
+          <nav class="footer__nav" aria-label="Разделы сайта">
+            <a href="#facade">Фасад</a>
+            <a href="#plan">Планировки</a>
+            <a href="#features">Комплектация</a>
+            <a href="#gallery">Отделка</a>
+            <a href="#faq">Вопросы</a>
+            <a href="#request">Заявка</a>
+          </nav>
+        </div>
+        <div class="footer__group">
+          <h2>Контакты</h2>
+          <address class="footer__contacts">
+            <strong>Евгений Алексеев</strong>
+            <a href="tel:+79167364244">+7 (916) 736-42-44</a>
+            <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>
+          </address>
+        </div>
       </div>
-      <address class="footer__contacts">
-        <strong>Евгений Алексеев</strong>
+      <div class="footer__bottom">
+        <nav class="footer__legal" aria-label="Документы">
+          <a href="privacy.html" data-document="privacy">Политика конфиденциальности</a>
+          <a href="consent.html" data-document="consent">Согласие на обработку данных</a>
+        </nav>
+        <a class="pill pill--light" href="#top">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="menu-screen" id="site-menu" aria-labelledby="menu-title">
+    <div class="menu-screen__inner frame">
+      <div class="menu-screen__top">
+        <img src="assets/banya-sign.png" width="120" height="120" alt="">
+        <button class="pill pill--light menu-screen__close" type="button" autofocus>
+          Закрыть<span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="menu-screen__content">
+        <h2 id="menu-title">Меню</h2>
+        <nav class="menu-screen__links" aria-label="Меню сайта">
+          <a href="#facade">Баня снаружи</a>
+          <a href="#plan">Планировки</a>
+          <a href="#features">Комплектация</a>
+          <a href="#gallery">Отделка</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#request">Оставить заявку</a>
+        </nav>
+      </div>
+      <address class="menu-screen__contact">
         <a href="tel:+79167364244">+7 (916) 736-42-44</a>
         <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>
       </address>
-      <nav class="footer__nav" aria-label="Разделы сайта">
-        <a href="#facade">Фасад</a>
-        <a href="#plan">Планировки</a>
-        <a href="#features">Комплектация</a>
-        <a href="#faq">Вопросы</a>
-      </nav>
     </div>
-    <div class="footer__bottom frame">
-      <div class="footer__legal">
-        <a href="privacy.html" data-document="privacy">Политика конфиденциальности</a>
-        <a href="consent.html" data-document="consent">Согласие на обработку данных</a>
-      </div>
-      <a class="pill pill--light" href="#top">К началу</a>
-    </div>
-  </footer>
+  </dialog>
 
   <dialog class="dialog" id="preview-dialog" aria-labelledby="preview-title">
     <div class="dialog__header">
@@ -272,7 +315,7 @@
     <div class="dialog__body" id="preview-body"></div>
   </dialog>
 
-  <template id="privacy-text"><p>Оператор: владелец сайта «Контейнерная баня». Адрес сайта: https://savamurk.github.io/container-sauna-concept/.</p><p>На этой версии сайта для вопросов по планировке, цене и установке бани доступны телефон и электронная почта. Сайт не принимает заявки через форму.</p><p>Если вы сами звоните или пишете, оператор использует сообщённые вами контактные данные и содержание письма, чтобы ответить и обсудить ваш запрос. Данные можно уточнить или попросить удалить, если закон не требует дальнейшего хранения.</p><p>Связаться по вопросам обработки данных можно по адресу <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></template>
-  <template id="consent-text"><p>Оператор: владелец сайта «Контейнерная баня». Адрес сайта: https://savamurk.github.io/container-sauna-concept/.</p><p>На этой версии сайта нет формы, через которую нужно дать согласие оператору. Для консультации можно позвонить по указанному на сайте телефону или написать письмо.</p><p>Связаться по вопросам обработки данных можно по адресу <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></template>
+  <template id="privacy-text"><p>Оператор: владелец сайта «Баня из морского контейнера». Адрес сайта: https://savamurk.github.io/container-sauna-concept/.</p><p>Эта политика относится к обращениям по изготовлению и установке бань из морских контейнеров. Если заполнить форму, браузер подготовит письмо с именем и телефоном в вашем почтовом приложении. Сведения поступят владельцу, если вы сами отправите письмо.</p><p>Владелец использует данные, чтобы ответить на обращение и обсудить планировку и расчёт. Сведения хранятся в почтовой переписке на время работы с обращением, если закон не требует иного. Можно запросить сведения об обработке, уточнить данные или отозвать согласие.</p><p>Связаться по вопросам обработки данных можно по адресу <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></template>
+  <template id="consent-text"><p>Оператор: владелец сайта «Баня из морского контейнера». Адрес сайта: https://savamurk.github.io/container-sauna-concept/.</p><p>Если я отправлю письмо из формы, я даю владельцу сайта согласие обработать моё имя и телефон для ответа на обращение по бане.</p><p>Согласие распространяется на получение и хранение сведений в переписке, использование для ответа, уточнение и удаление. Согласие действует до решения вопроса или до отзыва. Отозвать его можно письмом на адрес ниже.</p><p>Связаться по вопросам обработки данных можно по адресу <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></template>
 </body>
 </html>
