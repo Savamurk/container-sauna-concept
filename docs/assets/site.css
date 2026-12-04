@@ -102,6 +102,7 @@ img {
 }
 
 .masthead__inner {
+  position: relative;
   min-block-size: var(--masthead);
   justify-content: space-between;
 }
@@ -158,9 +159,9 @@ img {
 .menu__links {
   position: absolute;
   z-index: 5;
-  inset: 100% var(--gutter) auto auto;
+  inset: 100% 0 auto auto;
   display: grid;
-  inline-size: min(21rem, calc(100% - 2 * var(--gutter)));
+  inline-size: min(21rem, 100%);
   padding: var(--space-2) var(--space-3);
   border-radius: 0 0 var(--radius-picture) var(--radius-picture);
   background: var(--dark);
@@ -352,7 +353,7 @@ img {
 }
 
 .plan-switch[hidden], .plan-option[hidden] { display: none; }
-.plan-switch button { padding-inline: var(--space-1); }
+.plan-switch button { padding-inline: var(--space-1); transition: none; }
 .plan-switch button[aria-pressed="true"] {
   border-color: var(--dark);
   background: var(--dark);
@@ -716,6 +717,7 @@ img {
   .feature { grid-template-columns: 1fr; align-content: start; }
   .feature__image img { width: min(100%, 12rem); }
   .gallery { grid-template-columns: 1.4fr 1fr; }
+  .gallery img { block-size: clamp(15rem, 27vw, 26rem); aspect-ratio: auto; }
   .request { grid-template-columns: 1fr 1fr; align-items: stretch; }
 }
 
