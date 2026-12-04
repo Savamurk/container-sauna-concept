@@ -123,7 +123,6 @@ def build_pages(directory, live=False):
         "SUBMIT_LABEL": "Отправить заявку" if live else "Открыть письмо с заявкой",
         "PREVIEW_DISABLED": "" if live else " disabled",
         "FORM_NOTE": "" if live else (
-            '<p class="request__note">Откроется почтовое приложение.</p>'
             f'<noscript><p>Напишите на <a href="mailto:{fields["CONTACT_EMAIL"]}">{fields["CONTACT_EMAIL"]}</a>.</p></noscript>'
         ),
     }

@@ -15,12 +15,13 @@
   </fieldset>
   <div class="field consent">
     <div class="consent__control">
-      <input id="request-consent" name="consent" value="yes" type="checkbox" required>
-      <label for="request-consent">Даю согласие на обработку персональных данных</label>
-    </div>
-    <div class="consent__links">
-      <a href="{{CONSENT_URL}}" data-document="consent">Текст согласия</a>
-      <a href="{{PRIVACY_URL}}" data-document="privacy">Политика конфиденциальности</a>
+      <input id="request-consent" name="consent" value="yes" type="checkbox" aria-labelledby="request-consent-text" required>
+      <div id="request-consent-text">
+        <label for="request-consent">Даю</label>
+        <a href="{{CONSENT_URL}}" data-document="consent">согласие на обработку персональных данных</a>
+        <label for="request-consent">и ознакомился с</label>
+        <a href="{{PRIVACY_URL}}" data-document="privacy">политикой конфиденциальности</a>.
+      </div>
     </div>
     <p class="field__error" id="consent-error" hidden></p>
   </div>

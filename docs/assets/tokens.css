@@ -15,62 +15,73 @@
 }
 
 @font-face {
-  font-family: "Unbounded";
-  src: url("unbounded-headings.woff2") format("woff2");
-  font-weight: 650;
+  font-family: "Manrope";
+  src: url("manrope-cyrillic.woff2") format("woff2");
+  font-weight: 400 800;
   font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
   --font: "Golos Text", Arial, sans-serif;
-  --font-display: "Unbounded", var(--font);
-  --paper: #fffdf9;
+  --font-display: "Manrope", var(--font);
+  --paper: #fcfcfd;
   --white: #fff;
-  --ink: #111;
-  --muted: #373c3b;
-  --dark: #1c2726;
+  --ink: #171820;
+  --muted: #4c505b;
+  --dark: #25262d;
   --on-dark: #fff;
-  --plan-bg: #e5edef;
-  --feature-bg: #f0f2ed;
-  --line: #b6c2c2;
-  --line-strong: #697573;
-  --line-dark: #84918e;
-  --accent: #9f351f;
-  --accent-hover: #752616;
-  --focus-color: #8c2e18;
-  --dark-hover: #334642;
-  --menu-solid: #172522f5;
-  --menu-scrim: #172522cc;
+  --plan-bg: #f0f2f6;
+  --feature-bg: #f4f5f8;
+  --line: #d4d7de;
+  --line-strong: #737a88;
+  --line-dark: #6b6f7c;
+  --accent: #354c6a;
+  --accent-hover: #263b56;
+  --focus-color: #354f7c;
+  --dark-hover: #3a3c46;
+  --menu-solid: #25262df5;
+  --menu-scrim: #25262dd6;
   --menu-blur: 16px;
-  --error: #832e20;
+  --error: #8b302c;
   --touch: 2.75rem;
   --frame: 80rem;
   --gutter: clamp(1rem, 4.3vw, 4.4rem);
-  --section-space: clamp(2.8rem, 6.4vw, 6.25rem);
+  --section-space: clamp(2.25rem, 4.75vw, 4.75rem);
   --masthead: clamp(4.15rem, 5.8vw, 5.4rem);
   --mark-size: clamp(2.75rem, 3.8vw, 3.7rem);
   --header-gap: clamp(.5rem, 2vw, 2rem);
-  --hero-top: clamp(2.15rem, 5.2vw, 5rem);
+  --hero-top: clamp(1.85rem, 4.5vw, 4.3rem);
   --hero-button-gap: clamp(1.2rem, 2.2vw, 2.25rem);
   --hero-stage-gap: clamp(3.1rem, 4.4vw, 4rem);
   --wave-overlap: clamp(1.7rem, 9vw, 8.5rem);
-  --grid-gap: clamp(.95rem, 3vw, 2.75rem);
+  --grid-gap: clamp(.8rem, 2.3vw, 2.2rem);
   --space-1: .4rem;
   --space-2: .7rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
   --space-5: 2rem;
-  --radius-control: .38rem;
-  --radius-picture: .52rem;
-  --display: clamp(1.5rem, 7.25vw, 7rem);
-  --heading: clamp(1.6rem, 3.75vw, 3.5rem);
-  --facade-heading: clamp(1.6rem, 4.9vw, 4.2rem);
+  --radius-control: .62rem;
+  --radius-picture: .8rem;
+  --display: clamp(2rem, 7.1vw, 6.5rem);
+  --heading: clamp(1.72rem, 3.4vw, 3.35rem);
+  --facade-heading: clamp(1.7rem, 4.2vw, 3.9rem);
   --body: clamp(1rem, 1.46vw, 1.16rem);
   --meta: clamp(.83rem, 1.15vw, .97rem);
   --callout: clamp(.65rem, 1.4vw, 1.13rem);
-  --heading-weight: 650;
-  --heading-tracking: -.032em;
+  --heading-weight: 730;
+  --heading-tracking: -.045em;
   --focus: 2px solid var(--focus-color);
   --focus-offset: 4px;
+  --back-to-top-size: 2.95rem;
+  --control-shadow: 0 .3rem 1.15rem #25262d22;
   --transition: 150ms ease;
 }

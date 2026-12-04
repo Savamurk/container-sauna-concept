@@ -46,6 +46,28 @@ if (typeof menu.showModal === "function") {
   });
 }
 
+const backToTop = document.querySelector("#back-to-top");
+
+function updateBackToTop() {
+  backToTop.hidden = window.scrollY < Math.max(480, window.innerHeight * .9);
+}
+
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+window.addEventListener("resize", updateBackToTop);
+window.addEventListener("pageshow", updateBackToTop);
+updateBackToTop();
+
+backToTop.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const title = document.querySelector("#page-title");
+  title.tabIndex = -1;
+  title.focus({ preventScroll: true });
+  if (window.location.hash) window.history.replaceState(null, "", location.pathname + location.search);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reducedMotion ? "instant" : "smooth" });
+});
+
 const planSwitch = document.querySelector(".plan-switch");
 const planButtons = Array.from(planSwitch.querySelectorAll("button"));
 const planOptions = planButtons.map(button => document.getElementById(button.getAttribute("aria-controls")));
@@ -107,7 +129,6 @@ if (requestForm) enhanceRequestForm(requestForm);
 function enhanceRequestForm(requestForm) {
   requestForm.noValidate = true;
   const email = requestForm.dataset.email;
-  const requestNote = requestForm.querySelector(".request__note");
   const button = requestForm.querySelector('button[type="submit"]');
   if (email) button.disabled = false;
   const requestStatus = document.querySelector("#request-status");
@@ -163,7 +184,6 @@ function enhanceRequestForm(requestForm) {
   fields.forEach(field => {
     field.control.addEventListener("input", () => {
       showStatus("");
-      if (requestNote) requestNote.hidden = false;
       if (field.control.hasAttribute("aria-invalid") && !field.error()) showFieldError(field, "");
     });
   });
@@ -199,7 +219,6 @@ function enhanceRequestForm(requestForm) {
         "Даю согласие на обработку данных для ответа на эту заявку.",
       ].join("\r\n");
       const mailto = "mailto:" + email + "?subject=" + subject + "&body=" + encodeURIComponent(message);
-      requestNote.hidden = true;
       showStatus("Отправьте письмо в почтовом приложении.");
       window.location.assign(mailto);
       return;

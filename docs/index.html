@@ -11,18 +11,18 @@
   <meta property="og:url" content="https://savamurk.github.io/container-sauna-concept/">
   <meta property="og:image" content="https://savamurk.github.io/container-sauna-concept/assets/facade-b.webp">
   <meta name="description" content="Баня из 20-футового морского контейнера. Парная, душевая и комната отдыха. План с размерами, варианты отделки и расчёт под ваш участок.">
-  <meta name="theme-color" content="#fffdf9">
+  <meta name="theme-color" content="#fcfcfd">
   <title>Баня из морского контейнера</title>
-  <link rel="icon" type="image/png" href="assets/banya-sign.png">
-  <link rel="stylesheet" href="assets/tokens.css?v=1c64b6b912">
-  <link rel="stylesheet" href="assets/site.css?v=4b2f99914f">
-  <script src="assets/site.js?v=3d5d6b0056" defer></script>
+  <link rel="icon" type="image/png" href="assets/sauna-sign-dark.png">
+  <link rel="stylesheet" href="assets/tokens.css?v=eda51d1911">
+  <link rel="stylesheet" href="assets/site.css?v=cb4ab39a91">
+  <script src="assets/site.js?v=4e88527911" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#content">К содержанию</a>
   <header class="masthead">
     <div class="masthead__inner frame">
-      <a class="wordmark" href="#top" aria-label="На главную"><img src="assets/banya-sign.png" width="120" height="120" alt=""></a>
+      <a class="wordmark" href="#top" aria-label="На главную"><img src="assets/sauna-sign-dark.png" width="120" height="120" alt=""></a>
       <nav class="nav" aria-label="Быстрые ссылки">
         <a href="#plan">Планировки</a>
         <a href="#features">Комплектация</a>
@@ -93,7 +93,6 @@
       <div class="frame">
         <div class="section-intro">
           <h2 id="plan-title">Планировки бани</h2>
-          <p>Эскизы для корпуса 6,06 × 2,44 м.</p>
         </div>
         <div class="plan-switch" hidden aria-label="Варианты планировки" role="group">
           <button type="button" aria-pressed="true" aria-controls="plan-shower">С душевой</button>
@@ -210,7 +209,6 @@
       <div class="frame request">
         <div class="request__intro">
           <h2 id="request-title">Оставить заявку</h2>
-          <p>Евгений свяжется с вами, чтобы обсудить планировку и расчёт.</p>
         </div>
         <form class="request__form" id="request-form" action="#request" data-email="laserjet10102009@yandex.ru" method="post">
           <fieldset class="request__fields">
@@ -228,17 +226,18 @@
           </fieldset>
           <div class="field consent">
             <div class="consent__control">
-              <input id="request-consent" name="consent" value="yes" type="checkbox" required>
-              <label for="request-consent">Даю согласие на обработку персональных данных</label>
-            </div>
-            <div class="consent__links">
-              <a href="consent.html" data-document="consent">Текст согласия</a>
-              <a href="privacy.html" data-document="privacy">Политика конфиденциальности</a>
+              <input id="request-consent" name="consent" value="yes" type="checkbox" aria-labelledby="request-consent-text" required>
+              <div id="request-consent-text">
+                <label for="request-consent">Даю</label>
+                <a href="consent.html" data-document="consent">согласие на обработку персональных данных</a>
+                <label for="request-consent">и ознакомился с</label>
+                <a href="privacy.html" data-document="privacy">политикой конфиденциальности</a>.
+              </div>
             </div>
             <p class="field__error" id="consent-error" hidden></p>
           </div>
           <button class="button button--primary request__submit" type="submit" disabled>Открыть письмо с заявкой</button>
-          <p class="request__note">Откроется почтовое приложение.</p><noscript><p>Напишите на <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></noscript>
+          <noscript><p>Напишите на <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></noscript>
           <div class="form-status" id="request-status" role="status" aria-live="polite" aria-atomic="true"></div>
         </form>
       </div>
@@ -249,11 +248,19 @@
     <div class="frame">
       <div class="footer__top">
         <a class="footer__brand" href="#top" aria-label="К началу страницы">
-          <img src="assets/banya-sign.png" width="120" height="120" alt="">
+          <img src="assets/sauna-sign-light.png" width="120" height="120" alt="">
         </a>
+        <div class="footer__group footer__contact">
+          <h2>Контакты</h2>
+          <address class="footer__contacts">
+            <strong>Евгений Алексеев</strong>
+            <a href="tel:+79167364244">+7 (916) 736-42-44</a>
+            <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>
+          </address>
+        </div>
         <div class="footer__group" id="footer-links">
-          <h2>Разделы</h2>
-          <nav class="footer__nav" aria-label="Разделы сайта">
+          <h2>Меню</h2>
+          <nav class="footer__nav" aria-label="Меню в подвале">
             <a href="#facade">Фасад</a>
             <a href="#plan">Планировки</a>
             <a href="#features">Комплектация</a>
@@ -262,29 +269,25 @@
             <a href="#request">Заявка</a>
           </nav>
         </div>
-        <div class="footer__group">
-          <h2>Контакты</h2>
-          <address class="footer__contacts">
-            <strong>Евгений Алексеев</strong>
-            <a href="tel:+79167364244">+7 (916) 736-42-44</a>
-            <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>
-          </address>
-        </div>
       </div>
       <div class="footer__bottom">
         <nav class="footer__legal" aria-label="Документы">
           <a href="privacy.html" data-document="privacy">Политика конфиденциальности</a>
           <a href="consent.html" data-document="consent">Согласие на обработку данных</a>
         </nav>
-        <a class="pill pill--light" href="#top">Наверх</a>
       </div>
     </div>
   </footer>
+  <a class="back-to-top" href="#top" id="back-to-top" aria-label="Наверх" hidden>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5 M6 11l6-6 6 6"/>
+    </svg>
+  </a>
 
   <dialog class="menu-screen" id="site-menu" aria-labelledby="menu-title">
     <div class="menu-screen__inner frame">
       <div class="menu-screen__top">
-        <img src="assets/banya-sign.png" width="120" height="120" alt="">
+        <img src="assets/sauna-sign-light.png" width="120" height="120" alt="">
         <button class="pill pill--light menu-screen__close" type="button" autofocus>
           Закрыть<span aria-hidden="true">×</span>
         </button>
