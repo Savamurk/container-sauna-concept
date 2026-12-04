@@ -1,47 +1,53 @@
 "use strict";
 
-const navLinks = document.querySelectorAll(".nav a");
-const roomLinks = document.querySelectorAll("[data-room-link]");
-const roomRegions = document.querySelectorAll("[data-room-region]");
-const roomDetails = document.querySelectorAll("[data-room-detail]");
-const planSelection = document.querySelector("#plan-selection");
+const menu = document.querySelector("#site-menu");
+const menuToggle = menu.querySelector("summary");
 
-function reflectRoom() {
-  const hash = window.location.hash;
-  const room = hash.slice(1);
-  const section = ["shower", "rest"].includes(room) ? "#plan" : hash;
-  navLinks.forEach(link => {
-    if (link.hash === section) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
+menu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const destination = document.getElementById(link.hash.slice(1));
+    const heading = destination?.querySelector("h2");
+    if (!heading) return;
+
+    event.preventDefault();
+    menu.open = false;
+    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+    destination.scrollIntoView();
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
   });
-  roomLinks.forEach(link => {
-    if (link.dataset.roomLink === room) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || !menu.open) return;
+  menu.open = false;
+  menuToggle.focus();
+});
+
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) menu.open = false;
+});
+
+const planSwitch = document.querySelector(".plan-switch");
+const planButtons = Array.from(planSwitch.querySelectorAll("button"));
+const planOptions = planButtons.map(button => document.getElementById(button.getAttribute("aria-controls")));
+
+function showPlan(activeIndex) {
+  planButtons.forEach((button, index) => {
+    const active = activeIndex === index;
+    button.setAttribute("aria-pressed", String(active));
+    planOptions[index].hidden = !active;
   });
-  roomRegions.forEach(region => {
-    region.hidden = region.dataset.roomRegion !== room;
-  });
-  let summary = "";
-  roomDetails.forEach(detail => {
-    const active = detail.dataset.roomDetail === room;
-    detail.classList.toggle("is-selected", active);
-    if (active) {
-      const name = detail.querySelector("dt").textContent.trim();
-      const size = detail.querySelector(".spaces__size").textContent;
-      summary = name + " ? " + size;
-    }
-  });
-  planSelection.textContent = summary;
 }
 
-window.addEventListener("hashchange", reflectRoom);
-reflectRoom();
+planButtons.forEach((button, index) => {
+  button.addEventListener("click", () => showPlan(index));
+});
+
+const initialPlan = planOptions.findIndex(option => "#" + option.id === window.location.hash);
+showPlan(Math.max(0, initialPlan));
+planSwitch.hidden = false;
 
 const dialog = document.querySelector("#preview-dialog");
 const previewTitle = document.querySelector("#preview-title");
@@ -58,21 +64,6 @@ function openPreview(event, title, content) {
   previewBody.replaceChildren(content);
   dialog.showModal();
 }
-
-document.querySelector("[data-open-plan]").addEventListener("click", event => {
-  const image = document.querySelector(".drawing__image img").cloneNode();
-  image.removeAttribute("loading");
-  openPreview(event, "Планировка", image);
-});
-
-document.querySelectorAll("[data-open-image]").forEach(link => {
-  link.addEventListener("click", event => {
-    const image = document.createElement("img");
-    image.src = link.href;
-    image.alt = link.dataset.imageTitle;
-    openPreview(event, image.alt, image);
-  });
-});
 
 document.querySelectorAll("[data-document]").forEach(link => {
   link.addEventListener("click", event => {

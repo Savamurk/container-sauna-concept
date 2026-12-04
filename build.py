@@ -7,7 +7,8 @@ import re
 from shutil import copytree
 from urllib.parse import quote
 
-from layout.geometry import SHELL, CLEAR, ROOMS, PLAN_SIZE, PLAN_ORIGIN, PLAN_SCALE, validate
+from layout.geometry import SHELL, CLEAR, validate
+from layout.draw_options import PLANS, write_plans
 
 root = Path(__file__).resolve().parent
 output = root / "docs"
@@ -33,14 +34,9 @@ fields = {
     "MAIL_SUBJECT": quote("Вопрос по контейнерной бане"),
     "DETAIL_WIDTH": "1000",
     "DETAIL_HEIGHT": "750",
-    "PLAN_ROOM_TOP": f"{(PLAN_ORIGIN[1] - CLEAR[1] * PLAN_SCALE / 2) / PLAN_SIZE[1] * 100:.4f}",
-    "PLAN_ROOM_HEIGHT": f"{CLEAR[1] * PLAN_SCALE / PLAN_SIZE[1] * 100:.4f}",
     "SHELL_LENGTH": metres(SHELL[0]),
     "SHELL_WIDTH": metres(SHELL[1]),
     "INNER_WIDTH": metres(CLEAR[1]),
-    "STEAM_LENGTH": metres(ROOMS["steam"][1] - ROOMS["steam"][0]),
-    "SHOWER_LENGTH": metres(ROOMS["shower"][1] - ROOMS["shower"][0]),
-    "REST_LENGTH": metres(ROOMS["rest"][1] - ROOMS["rest"][0]),
     "FACADE_HEIGHT": image_dimensions["facade"],
     "LOUNGE_HEIGHT": image_dimensions["lounge"],
 }
@@ -49,9 +45,11 @@ for room, (x, y) in callouts.items():
     fields[f"{room.upper()}_X"] = str(x)
     fields[f"{room.upper()}_Y"] = str(y)
 
-for room, (left, right) in ROOMS.items():
-    fields[f"{room.upper()}_START"] = f"{(PLAN_ORIGIN[0] + left * PLAN_SCALE) / PLAN_SIZE[0] * 100:.4f}"
-    fields[f"{room.upper()}_EXTENT"] = f"{(right - left) * PLAN_SCALE / PLAN_SIZE[0] * 100:.4f}"
+for plan, (rooms, _) in PLANS.items():
+    for room, length in rooms:
+        fields[f"{plan.upper()}_{room.upper()}_LENGTH"] = metres(length)
+
+
 
 def render(text, values):
     return re.sub(r"[{][{]([A-Z_]+)[}][}]", lambda match: values[match[1]], text)
@@ -140,6 +138,7 @@ def package(directory):
 parser = argparse.ArgumentParser()
 parser.add_argument("--deployment", type=Path)
 args = parser.parse_args()
+write_plans(output / "assets")
 build_pages(output)
 if args.deployment:
     package(args.deployment.resolve())

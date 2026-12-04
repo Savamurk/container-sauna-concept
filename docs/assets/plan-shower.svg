@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 240" width="660" height="240">
+<title>Эскиз планировки бани сверху</title>
+<rect x="41.86" y="0.55" width="576.58" height="223.74" fill="#293431" stroke="none" stroke-width="1"/>
+<rect x="48.00" y="6.00" width="198.00" height="212.85" fill="#f6dac8" stroke="none" stroke-width="1"/>
+<rect x="55.92" y="13.52" width="182.16" height="64.15" fill="#c28d69" stroke="#71503b" stroke-width="1"/>
+<rect x="55.92" y="47.58" width="182.16" height="64.35" fill="none" stroke="#71503b" stroke-width="1"/>
+<rect x="82.65" y="146.58" width="38.61" height="42.57" fill="#454b4a" stroke="none" stroke-width="1"/>
+<text x="147.00" y="121.83" fill="#111" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700">Парная</text>
+<rect x="245.80" y="110.94" width="10.30" height="71.28" fill="#fffdf9" stroke="none" stroke-width="1"/>
+<path d="M 327.18 182.22 H 255.90 M 255.90 110.94 A 71.28 71.28 0 0 1 327.18 182.22" fill="none" stroke="#596460" stroke-width="1.3"/>
+<rect x="255.90" y="6.00" width="123.75" height="212.85" fill="#dbe9ed" stroke="none" stroke-width="1"/>
+<rect x="263.33" y="13.92" width="108.90" height="74.25" fill="#adced7" stroke="#526a74" stroke-width="1"/>
+<rect x="314.01" y="25.80" width="7.52" height="7.52" fill="#526a74" stroke="none" stroke-width="1"/>
+<text x="317.78" y="121.83" fill="#111" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700">Душ</text>
+<rect x="379.45" y="110.94" width="10.30" height="71.28" fill="#fffdf9" stroke="none" stroke-width="1"/>
+<path d="M 460.83 182.22 H 389.55 M 389.55 110.94 A 71.28 71.28 0 0 1 460.83 182.22" fill="none" stroke="#596460" stroke-width="1.3"/>
+<rect x="389.55" y="6.00" width="222.75" height="212.85" fill="#edf0e8" stroke="none" stroke-width="1"/>
+<rect x="402.42" y="14.91" width="197.01" height="40.59" fill="#cfa780" stroke="#71503b" stroke-width="1"/>
+<rect x="476.42" y="62.43" width="100.24" height="34.65" fill="#dabb9d" stroke="#71503b" stroke-width="1"/>
+<text x="500.93" y="121.83" fill="#111" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700">Отдых</text>
+<rect x="405.39" y="218.65" width="84.15" height="6.44" fill="#fffdf9" stroke="none" stroke-width="1"/>
+<path d="M 441.47 233 l 6 -6 6 6" fill="none" stroke="#a13721" stroke-width="2.4"/>
+</svg>

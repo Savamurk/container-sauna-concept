@@ -6,9 +6,9 @@
   <meta name="robots" content="{{ROBOTS}}">
   {{SOCIAL_META}}
   <meta name="description" content="Баня из 20-футового морского контейнера. Парная, душевая и комната отдыха. План с размерами, варианты отделки и расчёт под ваш участок.">
-  <meta name="theme-color" content="#f4e8da">
+  <meta name="theme-color" content="#fffdf9">
   <title>Баня из морского контейнера</title>
-  <link rel="icon" type="image/png" href="assets/sauna-mark.png">
+  <link rel="icon" type="image/png" href="assets/ember-mark.png">
   <link rel="stylesheet" href="assets/tokens.css?v={{TOKENS_HASH}}">
   <link rel="stylesheet" href="assets/site.css?v={{STYLE_HASH}}">
   <script src="assets/site.js?v={{SCRIPT_HASH}}" defer></script>
@@ -17,12 +17,25 @@
   <a class="skip-link" href="#content">К содержанию</a>
   <header class="masthead">
     <div class="masthead__inner frame">
-      <a class="wordmark" href="#top"><img src="assets/sauna-mark.png" width="160" height="160" alt=""><span>Контейнерная баня</span></a>
-      <nav class="nav" aria-label="Разделы">
-        <a href="#steam">Парная</a>
-        <a href="#plan">Планировка</a>
-        <a class="nav__contact" href="#request">Связаться</a>
+      <a class="wordmark" href="#top" aria-label="На главную"><img src="assets/ember-mark.png" width="96" height="96" alt=""></a>
+      <nav class="nav" aria-label="Быстрые ссылки">
+        <a href="#plan">Планировки</a>
+        <a href="#features">Комплектация</a>
       </nav>
+      <div class="masthead__actions">
+        <a class="button button--primary masthead__contact" href="#request">Обсудить баню</a>
+        <details class="menu" id="site-menu">
+          <summary><span>Меню</span><span class="menu__icon" aria-hidden="true"></span></summary>
+          <nav class="menu__links" aria-label="Меню сайта">
+            <a href="#facade">Баня снаружи</a>
+            <a href="#plan">Планировки</a>
+            <a href="#features">Комплектация</a>
+            <a href="#gallery">Отделка</a>
+            <a href="#faq">Частые вопросы</a>
+            <a href="#request">Контакты</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
@@ -30,8 +43,8 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero__intro frame">
         <h1 id="page-title"><span>Баня из морского</span> <span>контейнера</span></h1>
-        <p class="hero__lede">Парная, душевая и комната отдыха в одном 20-футовом корпусе.</p>
-        <a class="button button--primary" href="#plan">Смотреть планировку</a>
+        <p class="hero__lede">Парная и комната отдыха в 20-футовом корпусе. Можно добавить душевую или тамбур.</p>
+        <a class="button button--primary" href="#plan">Сравнить планировки</a>
       </div>
       <div class="hero__stage">
         <div class="model">
@@ -40,13 +53,13 @@
                sizes="(min-width: 1680px) 1680px, 100vw" width="1680" height="864" fetchpriority="high"
                alt="Размерный разрез 20-футового контейнера. Слева парная с печью и двумя полками, в центре душевая с проходом, справа комната отдыха со столом, скамьёй и входом с улицы.">
           <div class="model__label model__label--steam" style="--room-x: {{STEAM_X}}%; --room-y: {{STEAM_Y}}%">
-            <a href="#steam" data-room-link="steam">Парная</a>
+            <span>Парная</span>
           </div>
           <div class="model__label model__label--shower" style="--room-x: {{SHOWER_X}}%; --room-y: {{SHOWER_Y}}%">
-            <a href="#shower" data-room-link="shower">Душевая</a>
+            <span>Душевая</span>
           </div>
           <div class="model__label model__label--rest" style="--room-x: {{REST_X}}%; --room-y: {{REST_Y}}%">
-            <a href="#rest" data-room-link="rest">Комната отдыха</a>
+            <span>Комната отдыха</span>
           </div>
         </div>
         <img class="hero__trace" src="assets/hero-plan-b.webp" width="720" height="202" alt="">
@@ -78,121 +91,146 @@
       </div>
     </section>
 
-    <section class="section frame" id="plan" aria-labelledby="plan-title">
-      <div class="plan-title">
-        <h2 id="plan-title">Что помещается внутри</h2>
-        <p>Вход ведёт в комнату отдыха. Дальше по проходу идут душевая и парная.</p>
-      </div>
-      <div class="plan-spread plan-board">
-        <div class="plan-anchors" aria-hidden="true">
-          <span class="plan-anchor" id="steam"></span>
-          <span class="plan-anchor" id="shower"></span>
-          <span class="plan-anchor" id="rest"></span>
+    <section class="section plan" id="plan" aria-labelledby="plan-title">
+      <div class="frame">
+        <div class="section-intro">
+          <h2 id="plan-title">Планировки бани</h2>
+          <p>Три варианта для корпуса {{SHELL_LENGTH}} × {{SHELL_WIDTH}} м.</p>
         </div>
-        <figure class="drawing">
-          <div class="drawing__image">
-            <img src="assets/concept-layout-b.webp" width="1536" height="830" loading="lazy" decoding="async"
-                 alt="План сверху. Печь и два полка в парной, душевая зона у задней стены, стол и скамья в комнате отдыха. Дуги показывают открывание дверей в сторону выхода.">
-            <div class="drawing__regions" style="--room-top: {{PLAN_ROOM_TOP}}%; --room-height: {{PLAN_ROOM_HEIGHT}}%" aria-hidden="true">
-              <span data-room-region="steam" style="--start: {{STEAM_START}}%; --extent: {{STEAM_EXTENT}}%" hidden></span>
-              <span data-room-region="shower" style="--start: {{SHOWER_START}}%; --extent: {{SHOWER_EXTENT}}%" hidden></span>
-              <span data-room-region="rest" style="--start: {{REST_START}}%; --extent: {{REST_EXTENT}}%" hidden></span>
+        <div class="plan-switch" hidden aria-label="Варианты планировки" role="group">
+          <button type="button" aria-pressed="true" aria-controls="plan-shower">С душевой</button>
+          <button type="button" aria-pressed="false" aria-controls="plan-lounge">Без душевой</button>
+          <button type="button" aria-pressed="false" aria-controls="plan-vestibule">С тамбуром</button>
+        </div>
+
+        <div class="plan-options">
+          <article class="plan-option" id="plan-shower" aria-labelledby="plan-shower-title">
+            <div class="plan-option__intro">
+              <h3 id="plan-shower-title">С отдельной душевой</h3>
+              <p>Душевая между парной и комнатой отдыха.</p>
             </div>
-          </div>
-          <figcaption>
-            <span><strong>{{SHELL_LENGTH}} × {{SHELL_WIDTH}} м</strong> по внешнему контуру</span>
-            <a class="pill" href="assets/concept-layout-b.webp" data-open-plan>Увеличить план</a>
-          </figcaption>
-          <p class="drawing__selected" id="plan-selection" aria-live="polite"></p>
-        </figure>
-        <dl class="spaces">
-          <div class="spaces__room" data-room-detail="steam">
-            <dt><a href="#steam" data-room-link="steam"><span class="spaces__thumb" aria-hidden="true"></span><span class="spaces__name">Парная</span></a></dt>
-            <dd class="spaces__size">{{STEAM_LENGTH}} × {{INNER_WIDTH}} м</dd>
-            <dd class="spaces__description">Дровяная печь и полки в два яруса</dd>
-          </div>
-          <div class="spaces__room" data-room-detail="shower">
-            <dt><a href="#shower" data-room-link="shower"><span class="spaces__thumb" aria-hidden="true"></span><span class="spaces__name">Душевая</span></a></dt>
-            <dd class="spaces__size">{{SHOWER_LENGTH}} × {{INNER_WIDTH}} м</dd>
-            <dd class="spaces__description">Душ у задней стены, проход вдоль фасада</dd>
-          </div>
-          <div class="spaces__room" data-room-detail="rest">
-            <dt><a href="#rest" data-room-link="rest"><span class="spaces__thumb" aria-hidden="true"></span><span class="spaces__name">Комната отдыха</span></a></dt>
-            <dd class="spaces__size">{{REST_LENGTH}} × {{INNER_WIDTH}} м</dd>
-            <dd class="spaces__description">Стол со скамьёй и большое окно во двор</dd>
-          </div>
-        </dl>
-        <figure class="rest">
-          <img src="assets/lounge-v2.webp" width="990" height="{{LOUNGE_HEIGHT}}" loading="lazy" decoding="async"
-               alt="Вариант отделки комнаты отдыха. Светлое дерево, стол со скамьёй и дневной свет со стороны остекления.">
-          <figcaption>Комната отдыха</figcaption>
-        </figure>
-      </div>
-    </section>
-    <section class="section frame features" id="features" aria-labelledby="features-title">
-      <div class="section-intro">
-        <h2 id="features-title">Комплектация и отделка</h2>
-        <p>При расчёте обсудим, чем топить баню, как её отделать и в какую сторону вывести вход и окна.</p>
-      </div>
-      <div class="features__grid">
-        <article class="feature feature--heater">
-          <div class="feature__image"><img src="assets/feature-heater.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
-          <div class="feature__copy"><h3>Парная и печь</h3><p>На плане дровяная печь и полки в два яруса. Печь подбирают под объём парной и расположение дымохода.</p></div>
-        </article>
-        <article class="feature feature--window">
-          <div class="feature__image"><img src="assets/feature-window.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
-          <div class="feature__copy"><h3>Окна и вход</h3><p>Большое окно даёт свет комнате отдыха. Сторону входа и расположение окон стоит выбрать до расчёта, с учётом участка.</p></div>
-        </article>
-        <article class="feature feature--finish">
-          <div class="feature__image"><img src="assets/feature-finish.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
-          <div class="feature__copy"><h3>Дерево и металл</h3><p>В показанном варианте снаружи деревянная обшивка и открытый стальной каркас, внутри светлая отделка.</p></div>
-        </article>
+            <figure class="plan-figure">
+              <img src="assets/plan-shower.svg" width="660" height="240" loading="lazy" alt="Вход с длинной стороны в комнату отдыха. Слева от неё душевая и парная.">
+              <figcaption>Эскиз. Размеры после отделки.</figcaption>
+            </figure>
+            <dl class="plan-rooms">
+              <div><dt id="steam">Парная</dt><dd>{{SHOWER_STEAM_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+              <div><dt id="shower">Душевая</dt><dd>{{SHOWER_SHOWER_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+              <div><dt id="rest">Комната отдыха</dt><dd>{{SHOWER_REST_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+            </dl>
+            <figure class="plan-photo"><img src="assets/lounge-v2.webp" width="990" height="{{LOUNGE_HEIGHT}}" loading="lazy" alt="Светлая комната отдыха со скамьёй и большим окном"><figcaption>Визуализация комнаты отдыха</figcaption></figure>
+          </article>
+
+          <article class="plan-option" id="plan-lounge" aria-labelledby="plan-lounge-title">
+            <div class="plan-option__intro">
+              <h3 id="plan-lounge-title">С просторной комнатой отдыха</h3>
+              <p>Больше места для стола и скамьи.</p>
+            </div>
+            <figure class="plan-figure">
+              <img src="assets/plan-lounge.svg" width="660" height="240" loading="lazy" alt="Два помещения. Слева парная, справа большая комната отдыха с входом с длинной стороны.">
+              <figcaption>Эскиз. Размеры после отделки.</figcaption>
+            </figure>
+            <dl class="plan-rooms">
+              <div><dt>Парная</dt><dd>{{LOUNGE_STEAM_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+              <div><dt>Комната отдыха</dt><dd>{{LOUNGE_REST_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+            </dl>
+            <figure class="plan-photo"><img src="assets/plan-lounge-interior.webp" width="900" height="600" loading="lazy" alt="Удлинённая комната отдыха со столом, скамьёй и местом для одежды"><figcaption>Визуализация просторной комнаты</figcaption></figure>
+          </article>
+
+          <article class="plan-option" id="plan-vestibule" aria-labelledby="plan-vestibule-title">
+            <div class="plan-option__intro">
+              <h3 id="plan-vestibule-title">С тамбуром у входа</h3>
+              <p>Отдельное место для обуви и верхней одежды у входа.</p>
+            </div>
+            <figure class="plan-figure">
+              <img src="assets/plan-vestibule.svg" width="660" height="240" loading="lazy" alt="Из отдельного тамбура справа проход в комнату отдыха, затем в душевую и парную слева.">
+              <figcaption>Эскиз. Размеры после отделки.</figcaption>
+            </figure>
+            <dl class="plan-rooms">
+              <div><dt>Парная</dt><dd>{{VESTIBULE_STEAM_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+              <div><dt>Душевая</dt><dd>{{VESTIBULE_SHOWER_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+              <div><dt>Комната отдыха</dt><dd>{{VESTIBULE_REST_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+              <div><dt>Тамбур</dt><dd>{{VESTIBULE_ENTRY_LENGTH}} × {{INNER_WIDTH}} м</dd></div>
+            </dl>
+            <figure class="plan-photo"><img src="assets/plan-entry-interior.webp" width="900" height="600" loading="lazy" alt="Компактный тамбур со скамьёй, вешалкой и проходом в комнату отдыха"><figcaption>Визуализация тамбура</figcaption></figure>
+          </article>
+        </div>
+        <p class="plan-note">Положение входа, окон и размеры уточняются при замере контейнера.</p>
       </div>
     </section>
 
-    <section class="section frame gallery-section" id="gallery" aria-labelledby="gallery-title">
-      <div class="section-intro">
-        <h2 id="gallery-title">Варианты отделки</h2>
-        <p>Визуализации с деревянной обшивкой, стальным каркасом и остеклением у входа.</p>
-      </div>
-      <div class="gallery">
-        <a class="gallery__view gallery__view--wide" href="assets/facade-a.webp" data-open-image data-image-title="Баня на светлом участке">
-          <img src="assets/facade-a-small.webp" srcset="assets/facade-a-small.webp 880w, assets/facade-a.webp 1600w" sizes="(min-width: 736px) 55vw, 92vw"
-               width="1600" height="800" loading="lazy" decoding="async" alt="">
-          <span>Общий вид на участке</span>
-        </a>
-        <a class="gallery__view" href="assets/sauna-detail.webp" data-open-image data-image-title="Дерево, сталь и вход">
-          <img src="assets/sauna-detail.webp" width="{{DETAIL_WIDTH}}" height="{{DETAIL_HEIGHT}}" loading="lazy" decoding="async" alt="">
-          <span>Обшивка и вход</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="section frame faq" id="faq" aria-labelledby="faq-title">
-      <div class="section-intro">
-        <h2 id="faq-title">Что уточнить перед заказом</h2>
-      </div>
-      <div class="faq__list">
-        <details><summary>Поместится ли баня на участке?</summary><p>Корпус на схеме занимает {{SHELL_LENGTH}} × {{SHELL_WIDTH}} м. Оставьте место для ступеней, открывания двери и подхода. Возможность установки и подъезда техники нужно обсудить по конкретному участку.</p></details>
-        <details><summary>Из чего складывается стоимость?</summary><p>На расчёт влияют состояние и комплектация корпуса, печь, окна, отделка и условия установки. Расскажите, где будет стоять баня и что вам нужно внутри.</p></details>
-        <details><summary>Что подготовить к разговору?</summary><p>Пригодятся фото места, примерные размеры свободной площадки и информация о подъезде. Если есть пожелания по расположению входа или окон, отметьте их на фото.</p></details>
-        <details><summary>Что нужно для душевой?</summary><p>Заранее обсудите, откуда подать воду и куда отвести стоки. Способ подключения зависит от участка и от того, планируете ли пользоваться баней зимой.</p></details>
+    <section class="section features-wrap" id="features" aria-labelledby="features-title">
+      <div class="frame features">
+        <div class="section-intro">
+          <h2 id="features-title">Комплектация и отделка</h2>
+          <p>При расчёте обсудим, чем топить баню, как её отделать и в какую сторону вывести вход и окна.</p>
+        </div>
+        <div class="features__grid">
+          <article class="feature feature--heater">
+            <div class="feature__image"><img src="assets/feature-heater.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature__copy"><h3>Парная и печь</h3><p>На плане дровяная печь и полки в два яруса. Печь подбирают под объём парной и расположение дымохода.</p></div>
+          </article>
+          <article class="feature feature--window">
+            <div class="feature__image"><img src="assets/feature-window.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature__copy"><h3>Окна и вход</h3><p>Большое окно даёт свет комнате отдыха. Сторону входа и расположение окон стоит выбрать до расчёта, с учётом участка.</p></div>
+          </article>
+          <article class="feature feature--finish">
+            <div class="feature__image"><img src="assets/feature-finish.webp" width="460" height="460" alt="" loading="lazy" decoding="async"></div>
+            <div class="feature__copy"><h3>Дерево и металл</h3><p>В показанном варианте снаружи деревянная обшивка и открытый стальной каркас, внутри светлая отделка.</p></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section frame request" id="request" aria-labelledby="request-title">
-      <div class="request__intro">
-        <h2 id="request-title">{{REQUEST_TITLE}}</h2>
-        <p>Расскажите, какой должна быть баня на вашем участке.</p>
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="frame">
+        <div class="section-intro">
+          <h2 id="gallery-title">Варианты отделки</h2>
+          <p>Визуализации с деревянной обшивкой, стальным каркасом и остеклением у входа.</p>
+        </div>
+        <div class="gallery">
+          <figure class="gallery__view gallery__view--wide">
+            <img src="assets/facade-a-small.webp" srcset="assets/facade-a-small.webp 880w, assets/facade-a.webp 1600w" sizes="(min-width: 736px) 55vw, 92vw"
+                 width="1600" height="800" loading="lazy" decoding="async" alt="Баня на светлом участке">
+            <figcaption>Общий вид на участке</figcaption>
+          </figure>
+          <figure class="gallery__view">
+            <img src="assets/sauna-detail.webp" width="{{DETAIL_WIDTH}}" height="{{DETAIL_HEIGHT}}" loading="lazy" decoding="async" alt="Дерево, сталь и вход">
+            <figcaption>Обшивка и вход</figcaption>
+          </figure>
+        </div>
       </div>
-      {{REQUEST_AREA}}
+    </section>
+
+    <section class="section faq faq-wrap" id="faq" aria-labelledby="faq-title">
+      <div class="frame">
+        <div class="section-intro">
+          <h2 id="faq-title">Что уточнить перед заказом</h2>
+        </div>
+        <div class="faq__list">
+          <details><summary>Поместится ли баня на участке?</summary><p>Корпус на схеме занимает {{SHELL_LENGTH}} × {{SHELL_WIDTH}} м. Оставьте место для ступеней, открывания двери и подхода. Возможность установки и подъезда техники нужно обсудить по конкретному участку.</p></details>
+          <details><summary>Из чего складывается стоимость?</summary><p>На расчёт влияют состояние и комплектация корпуса, печь, окна, отделка и условия установки. Расскажите, где будет стоять баня и что вам нужно внутри.</p></details>
+          <details><summary>Что подготовить к разговору?</summary><p>Пригодятся фото места, примерные размеры свободной площадки и информация о подъезде. Если есть пожелания по расположению входа или окон, отметьте их на фото.</p></details>
+          <details><summary>Что нужно для душевой?</summary><p>Заранее обсудите, откуда подать воду и куда отвести стоки. Способ подключения зависит от участка и от того, планируете ли пользоваться баней зимой.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section request-wrap" id="request" aria-labelledby="request-title">
+      <div class="frame request">
+        <div class="request__intro">
+          <h2 id="request-title">{{REQUEST_TITLE}}</h2>
+          <p>Расскажите, какой должна быть баня на вашем участке.</p>
+        </div>
+        {{REQUEST_AREA}}
+      </div>
     </section>
   </main>
 
   <footer class="section footer">
     <div class="footer__top frame">
       <div>
-        <a class="footer__brand" href="#top">Контейнерная<br>баня</a>
+        <a class="footer__brand" href="#top" aria-label="К началу страницы"><img src="assets/ember-mark.png" width="96" height="96" alt=""></a>
       </div>
       <address class="footer__contacts">
         <strong>Евгений Алексеев</strong>
@@ -201,7 +239,7 @@
       </address>
       <nav class="footer__nav" aria-label="Разделы сайта">
         <a href="#facade">Фасад</a>
-        <a href="#plan">Планировка</a>
+        <a href="#plan">Планировки</a>
         <a href="#features">Комплектация</a>
         <a href="#faq">Вопросы</a>
       </nav>
@@ -217,7 +255,7 @@
 
   <dialog class="dialog" id="preview-dialog" aria-labelledby="preview-title">
     <div class="dialog__header">
-      <h2 id="preview-title">Планировка</h2>
+      <h2 id="preview-title">Документ</h2>
       <form method="dialog"><button class="pill" type="submit" autofocus>Закрыть</button></form>
     </div>
     <div class="dialog__body" id="preview-body"></div>
