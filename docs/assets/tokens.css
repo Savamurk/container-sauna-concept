@@ -86,5 +86,9 @@
   --focus-offset: 4px;
   --back-to-top-size: 2.95rem;
   --control-shadow: 0 .3rem 1.15rem #25262d22;
+  --motion-fast: 140ms;
+  --motion-enter: 260ms;
+  --motion-distance: .38rem;
+  --motion-ease: cubic-bezier(.2,.72,.2,1);
   --transition: 150ms ease;
 }

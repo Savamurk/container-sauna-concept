@@ -46,6 +46,18 @@ if (typeof menu.showModal === "function") {
   });
 }
 
+// Animate a section once as it enters. Content is visible even before observation.
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const arrivals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("section-arriving");
+      arrivals.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll(".section-intro, .request__intro").forEach(element => arrivals.observe(element));
+}
+
 const backToTop = document.querySelector("#back-to-top");
 
 function updateBackToTop() {

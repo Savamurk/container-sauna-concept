@@ -796,6 +796,59 @@ html.menu-open { overflow: hidden; }
 }
 
 
+@keyframes settle-in {
+  from { opacity: .35; transform: translateY(var(--motion-distance)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .pill, .plan-switch button, .back-to-top {
+    transition: background-color var(--transition), color var(--transition),
+                border-color var(--transition), transform var(--motion-fast) ease-out;
+  }
+  .button:active, .pill:active, .plan-switch button:active, .back-to-top:active {
+    transform: scale(.975);
+  }
+  .field input, .faq summary { transition: background-color var(--transition), border-color var(--transition); }
+  .menu-screen__links a { transition: background-color var(--transition); }
+  .menu-screen__links a::after, .back-to-top svg { transition: transform var(--transition); }
+  .menu-screen__content, .back-to-top:not([hidden]), .plan-switch:not([hidden]) + .plan-options .plan-option:not([hidden]),
+  .form-status:not(:empty), .field__error:not([hidden]) {
+    animation: settle-in var(--motion-enter) var(--motion-ease);
+  }
+  .hero__intro { animation: settle-in var(--motion-enter) var(--motion-ease); }
+  .section-arriving { animation: settle-in var(--motion-enter) var(--motion-ease); }
+
+  .menu-screen[open], .dialog[open] { opacity: 1; }
+  .menu-screen:not([open]), .dialog:not([open]) { opacity: 0; pointer-events: none; }
+  .menu-screen, .dialog, .menu-screen::backdrop, .dialog::backdrop {
+    transition: opacity var(--motion-fast) ease-out,
+                overlay var(--motion-fast) allow-discrete, display var(--motion-fast) allow-discrete;
+  }
+  .menu-screen:not([open])::backdrop, .dialog:not([open])::backdrop { opacity: 0; pointer-events: none; }
+  @starting-style {
+    .menu-screen[open], .dialog[open], .menu-screen[open]::backdrop, .dialog[open]::backdrop { opacity: 0; }
+  }
+
+  .faq details[open] p { animation: settle-in var(--motion-enter) var(--motion-ease); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faq details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition: block-size var(--motion-enter) var(--motion-ease),
+                  content-visibility var(--motion-enter) allow-discrete;
+    }
+    .faq details[open]::details-content { block-size: auto; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:not(:active):not(:disabled):hover, .pill:not(:active):hover { transform: translateY(-2px); }
+  .menu-screen__links a:hover::after { transform: translate(2px, -2px); }
+  .back-to-top:hover svg { transform: translateY(-2px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button, .pill, .plan-switch button { transition: none; }
 }
