@@ -217,7 +217,7 @@ function enhanceRequestForm(requestForm) {
     });
 
     if (invalid.length) {
-      showStatus(invalid.length === 1 ? "Проверьте выделенное поле." : "Проверьте выделенные поля.");
+      showStatus("");
       invalid[0].control.focus();
       return;
     }
