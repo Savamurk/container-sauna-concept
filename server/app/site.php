@@ -140,13 +140,13 @@ function clean_phone(string $value): string
         return '';
     }
     $digits = preg_replace('/\D/', '', $value);
+    if (str_starts_with($value, '+') && !preg_match('/^7\d{10}$/D', $digits)) {
+        return '';
+    }
     if (preg_match('/^[78]\d{10}$/D', $digits)) {
-        return '+7' . substr($digits, 1);
+        $digits = substr($digits, 1);
     }
-    if (preg_match('/^[3489]\d{9}$/D', $digits)) {
-        return '+7' . $digits;
-    }
-    return preg_match('/^\+[1-689]/', $value) && preg_match('/^\d{8,15}$/D', $digits) ? '+' . $digits : '';
+    return preg_match('/^[3489]\d{9}$/D', $digits) ? '+7' . $digits : '';
 }
 
 function send_notification(array $cfg, string $name, string $phone, int $id): void

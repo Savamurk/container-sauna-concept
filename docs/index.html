@@ -15,8 +15,8 @@
   <title>Баня из морского контейнера</title>
   <link rel="icon" type="image/png" href="assets/sauna-engraving-dark.png">
   <link rel="stylesheet" href="assets/tokens.css?v=93188fbe29">
-  <link rel="stylesheet" href="assets/site.css?v=fb392e9b88">
-  <script src="assets/site.js?v=10fd0c9b6d" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=898387a229">
+  <script src="assets/site.js?v=d3ac2ce275" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#content">К содержанию</a>
@@ -221,7 +221,7 @@
             </div>
             <div class="field">
               <label for="request-phone">Телефон</label>
-              <input id="request-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40" placeholder="+7 (___) ___-__-__">
+              <input id="request-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-description="Российский номер, 10 цифр после +7" value="+7" maxlength="32" dir="ltr">
               <p class="field__error" id="phone-error" hidden></p>
             </div>
           </fieldset>
@@ -237,8 +237,8 @@
             </div>
             <p class="field__error" id="consent-error" hidden></p>
           </div>
+          <noscript><p>Напишите на <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></noscript>
           <button class="button button--primary request__submit" type="submit" disabled>Заказать звонок</button>
-          <p class="request__note">Заявка отправляется через вашу почту. Останется нажать «Отправить» в письме.</p><noscript><p>Напишите на <a href="mailto:laserjet10102009@yandex.ru">laserjet10102009@yandex.ru</a>.</p></noscript>
           <div class="form-status" id="request-status" role="status" aria-live="polite" aria-atomic="true"></div>
         </form>
       </div>

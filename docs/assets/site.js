@@ -138,6 +138,81 @@ dialog.addEventListener("close", () => {
 const requestForm = document.querySelector("#request-form");
 if (requestForm) enhanceRequestForm(requestForm);
 
+// Keep the country code in the actual value, including before focus and after reset.
+function bindRussianPhone(input) {
+  const prefix = "+7";
+  const digits = text => text.replace(/\D/g, "");
+  const national = () => digits(input.value.slice(prefix.length));
+  const digitIndex = position => digits(input.value.slice(prefix.length, Math.max(prefix.length, position))).length;
+
+  function render(number, cursor = number.length) {
+    const groups = [number.slice(0, 3), number.slice(3, 6), number.slice(6, 8), number.slice(8)];
+    let value = prefix;
+    if (groups[0]) value += " (" + groups[0];
+    if (groups[1]) value += ") " + groups[1];
+    if (groups[2]) value += "-" + groups[2];
+    if (groups[3]) value += "-" + groups[3];
+    input.value = value;
+    let pos = prefix.length;
+    for (let count = 0; count < cursor && pos < value.length; pos++) {
+      if (/\d/.test(value[pos])) count++;
+    }
+    input.setSelectionRange(pos, pos);
+  }
+
+  function edit(start, end, inserted) {
+    const old = national();
+    const next = old.slice(0, start) + inserted + old.slice(end);
+    if (next.length > 10) return;
+    render(next, start + inserted.length);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function readNumber(text) {
+    const raw = text.trim();
+    if (!/^\+?[\d\s().–-]*$/.test(raw)) return null;
+    const num = digits(raw);
+    if (raw.startsWith("+")) return raw.startsWith(prefix) ? num.slice(1) : null;
+    return /^[78]\d{10}$/.test(num) ? num.slice(1) : num;
+  }
+
+  input.addEventListener("beforeinput", event => {
+    if (!event.cancelable) return;
+    let start = digitIndex(input.selectionStart);
+    let end = digitIndex(input.selectionEnd);
+    if (event.inputType === "insertText" && event.data !== null) {
+      event.preventDefault();
+      const number = readNumber(event.data);
+      if (number !== null && number.length) edit(start, end, number);
+    } else if (event.inputType.startsWith("delete")) {
+      event.preventDefault();
+      if (start === end && input.selectionStart === input.selectionEnd) {
+        if (event.inputType.endsWith("Backward")) start = Math.max(0, start - 1);
+        if (event.inputType.endsWith("Forward")) end++;
+      }
+      edit(start, end, "");
+    }
+  });
+
+  input.addEventListener("paste", event => {
+    if (!event.clipboardData) return;
+    event.preventDefault();
+    const text = event.clipboardData.getData("text");
+    const number = readNumber(text);
+    if (number === null || number.length > 10 || !number.length) return;
+    if (number.length === 10) edit(0, national().length, number);
+    else edit(digitIndex(input.selectionStart), digitIndex(input.selectionEnd), number);
+  });
+
+  // Autofill, mobile keyboards and browsers without cancellable beforeinput.
+  input.addEventListener("input", () => {
+    const number = readNumber(input.value);
+    const cursor = input.value.startsWith(prefix) ? digitIndex(input.selectionStart) : number?.length;
+    render(number !== null && number.length <= 10 ? number : "", cursor);
+  });
+  if (input.value !== prefix) input.dispatchEvent(new Event("input"));
+}
+
 function enhanceRequestForm(requestForm) {
   requestForm.noValidate = true;
   const email = requestForm.dataset.email;
@@ -148,13 +223,7 @@ function enhanceRequestForm(requestForm) {
   const phoneField = document.querySelector("#request-phone");
   const consentField = document.querySelector("#request-consent");
 
-  function validPhone(value) {
-    const phone = value.trim();
-    if (!/^\+?[\d ().\-\u2010-\u2013]+$/.test(phone)) return false;
-    const digits = phone.replace(/\D/g, "");
-    if (/^[78]\d{10}$/.test(digits) || /^[3489]\d{9}$/.test(digits)) return true;
-    return /^\+[1-9]/.test(phone) && /^\d{8,15}$/.test(digits) && digits[0] !== "7";
-  }
+  bindRussianPhone(phoneField);
 
   const fields = [
     {
@@ -166,8 +235,8 @@ function enhanceRequestForm(requestForm) {
       control: phoneField,
       message: document.querySelector("#phone-error"),
       error: () => {
-        if (!phoneField.value.trim()) return "Введите номер телефона.";
-        return validPhone(phoneField.value) ? "" : "Проверьте номер. Например, +7 900 000-00-00.";
+        if (phoneField.value === "+7") return "Введите номер телефона.";
+        return /^7[3489]\d{9}$/.test(phoneField.value.replace(/\D/g, "")) ? "" : "Введите 10 цифр российского номера после +7.";
       },
     },
     {
@@ -202,7 +271,7 @@ function enhanceRequestForm(requestForm) {
 
   [nameField, phoneField].forEach(control => {
     control.addEventListener("blur", () => {
-      if (!control.value.trim()) return;
+      if (!control.value.trim() || (control === phoneField && control.value === "+7")) return;
       const field = fields.find(item => item.control === control);
       showFieldError(field, field.error());
     });
@@ -231,7 +300,6 @@ function enhanceRequestForm(requestForm) {
         "Даю согласие на обработку данных для ответа на эту заявку.",
       ].join("\r\n");
       const mailto = "mailto:" + email + "?subject=" + subject + "&body=" + encodeURIComponent(message);
-      showStatus("Отправьте письмо в почтовом приложении.");
       window.location.assign(mailto);
       return;
     }

@@ -505,7 +505,6 @@ html.menu-open { overflow: hidden; }
 .request { display: grid; gap: var(--grid-gap); }
 .request__intro { align-self: start; }
 .request__intro p { max-width: 32ch; margin-top: var(--space-3); color: var(--muted); }
-.request__note { font-size: var(--meta); color: var(--muted); }
 .request__form {
   display: grid;
   align-content: start;
