@@ -542,7 +542,7 @@ html.menu-open { overflow: hidden; }
   font: inherit;
 }
 
-.field input::placeholder { color: var(--muted); opacity: 1; }
+.field input::placeholder { color: var(--placeholder); opacity: 1; }
 
 .field input:focus-visible {
   outline-color: var(--focus-color);
