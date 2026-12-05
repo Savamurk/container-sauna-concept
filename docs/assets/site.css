@@ -1,6 +1,9 @@
 * { box-sizing: border-box; }
 
-html { scroll-padding-block-start: var(--space-4); }
+html {
+  scroll-padding-block-start: var(--space-4);
+  -webkit-tap-highlight-color: transparent;
+}
 
 body {
   margin: 0;
@@ -802,6 +805,8 @@ html.menu-open { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
   .button, .pill, .plan-switch button, .back-to-top {
     transition: background-color var(--transition), color var(--transition),
                 border-color var(--transition), transform var(--motion-fast) ease-out;
